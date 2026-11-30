@@ -35,18 +35,19 @@ nav.nav-poiel .nav-conteudo {
     max-width: 1280px; margin: 0 auto; padding: 10px 20px;
 }
 
-/* Logo: a palavra "poiel" recortada da logo oficial, numa etiqueta de papel */
+/* Logo: só as letras de "poiel", recortadas da logo oficial, sem fundo.
+   Um contorno fininho bege (drop-shadow) deixa as letras escuras visíveis no verde da navbar. */
 nav.nav-poiel .nav-marca {
     display: inline-flex; align-items: center;
-    background-color: var(--poiel-bege);
-    border-radius: 10px;
-    padding: 4px 10px;
-    box-shadow: 0 3px 0 rgba(0, 0, 0, .22);
     text-decoration: none;
     transition: transform .2s ease;
 }
 nav.nav-poiel .nav-marca:hover { transform: rotate(-2deg) scale(1.03); }
-nav.nav-poiel .nav-logo { display: block; height: 38px; width: auto; }
+nav.nav-poiel .nav-logo {
+    display: block; height: 42px; width: auto;
+    filter: drop-shadow(1px 0 0 var(--poiel-bege)) drop-shadow(-1px 0 0 var(--poiel-bege))
+            drop-shadow(0 1px 0 var(--poiel-bege)) drop-shadow(0 -1px 0 var(--poiel-bege));
+}
 
 nav.nav-poiel .nav-links { display: none; width: 100%; list-style: none; margin: 10px 0 4px; padding: 0; }
 nav.nav-poiel .nav-links.aberto { display: block; }
@@ -87,12 +88,4 @@ footer.footer-poiel {
 }
 footer.footer-poiel p { color: var(--poiel-bege); font-family: var(--poiel-fonte-texto); font-size: 14px; font-weight: 400; line-height: 1.5; margin: 0; padding: 0; }
 
-/* Logo oficial no rodapé */
-footer.footer-poiel .footer-logo-img { display: inline-block; line-height: 0; margin-bottom: 10px; transition: transform .2s ease; }
-footer.footer-poiel .footer-logo-img:hover { transform: rotate(-2deg); }
-footer.footer-poiel .footer-logo-img img {
-    width: 76px; height: 76px;
-    border-radius: 12px;
-    box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
-}
 footer.footer-poiel .footer-frase { font-family: var(--poiel-fonte-titulo); font-style: italic; font-size: 15px; }

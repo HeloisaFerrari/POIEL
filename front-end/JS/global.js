@@ -29,7 +29,6 @@ const NAV_POIEL = `
 
 const FOOTER_POIEL = `
 <footer class="footer-poiel">
-    <a class="footer-logo-img" href="index.html" aria-label="POIEL, página principal"><img src="../img/logo-poiel-completa.png" alt="Logo do POIEL"></a>
     <p class="footer-frase">Sua próxima história pode estar na estante de alguém.</p>
 </footer>`;
 
