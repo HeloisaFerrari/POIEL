@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mensagens | POIEL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <title>Chat | POIEL</title>
   <link rel="stylesheet" href="../paginas_CSS/chat.css">
   <link rel="stylesheet" href="../paginas_CSS/global.css">
 </head>
@@ -14,37 +12,68 @@
   <div id="poiel-navbar"></div>
 
   <!-- O chat usa o login do POIEL: quem não está logado é levado para a tela de login -->
-  <div id="app" hidden>
-    <header class="chat-topbar">
-      <span class="logo">POIEL Chat</span>
-      <span id="usuario-logado"></span>
-    </header>
+  <div class="app" id="app" hidden>
 
-    <div class="layout">
-      <!-- Lateral: contatos -->
-      <aside>
-        <form id="form-contato">
-          <input type="email" id="contato-email" placeholder="Adicionar por e-mail..." required>
-          <button type="submit" title="Adicionar">＋</button>
-        </form>
-        <p id="contato-erro" class="erro"></p>
-        <ul id="lista-contatos"></ul>
-      </aside>
+    <!-- LATERAL: suas conversas -->
+    <aside class="sidebar" aria-label="Lista de conversas">
+      <div class="sb-head">
+        <span class="avatar" id="meAvatar" aria-hidden="true"></span>
+        <div class="sb-title">
+          <span class="me-name" id="meName"></span>
+          <span class="me-email" id="meEmail"></span>
+        </div>
+        <button class="icon-btn" id="newChatBtn" title="Nova conversa" aria-label="Nova conversa">+</button>
+      </div>
+      <div class="sb-search">
+        <input type="search" id="searchInput" placeholder="Pesquisar conversa" aria-label="Pesquisar conversa">
+      </div>
+      <ul class="conv-list" id="convList" aria-label="Conversas"></ul>
+    </aside>
 
-      <!-- Conversa -->
-      <main>
-        <div id="chat-cabecalho">Selecione um contato para conversar 🐾</div>
-        <div id="mensagens"></div>
-        <p id="msg-erro" class="erro"></p>
-        <form id="form-msg">
-          <input type="text" id="campo-msg" placeholder="Mensagem..." autocomplete="off" maxlength="2000" disabled>
-          <button type="submit" id="btn-enviar" disabled>➤</button>
-        </form>
-      </main>
+    <!-- JANELA "NOVA CONVERSA" -->
+    <div class="modal-backdrop" id="newChatModal" role="dialog" aria-modal="true" aria-labelledby="newChatTitle">
+      <form class="modal" id="newChatForm" novalidate>
+        <h2 id="newChatTitle">Nova conversa</h2>
+        <label for="newEmail">E-mail da pessoa cadastrada no POIEL</label>
+        <input type="email" id="newEmail" placeholder="email@aluno.ifsc.edu.br" autocomplete="off">
+        <div class="field-error" id="emailError" role="alert"></div>
+        <div class="actions">
+          <button type="button" class="btn-s" id="newCancel">Cancelar</button>
+          <button type="submit" class="btn-p" id="newSubmit" disabled>Adicionar</button>
+        </div>
+      </form>
     </div>
-  </div>
 
-  <div id="poiel-footer"></div>
+    <!-- CONVERSA ABERTA -->
+    <section class="main" id="mainPanel" aria-label="Conversa">
+      <div class="main-empty" id="emptyState">
+        <h2>Chat do POIEL</h2>
+        <p>Escolha uma conversa na lista ou clique em + para falar com alguém pelo e-mail.</p>
+      </div>
+
+      <div class="chat-area" id="chatArea" hidden>
+        <header class="chat-head">
+          <button class="back-btn" id="backBtn" aria-label="Voltar para a lista">←</button>
+          <span class="avatar" id="peerAvatar"></span>
+          <div class="chat-meta">
+            <div class="chat-name" id="peerName"></div>
+            <div class="chat-status" id="peerStatus"></div>
+          </div>
+          <button class="icon-btn" id="themeBtn" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
+        </header>
+        <div class="messages" id="messages" aria-live="polite" tabindex="0" aria-label="Mensagens"></div>
+        <div class="composer-help" id="composerHelp">Enter envia · Shift+Enter quebra a linha</div>
+        <div class="composer">
+          <div class="emoji-panel" id="emojiPanel" role="group" aria-label="Emojis"></div>
+          <button class="icon-btn" id="emojiBtn" aria-label="Inserir emoji" title="Emojis">☺</button>
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Digite uma mensagem" aria-label="Digite uma mensagem"></textarea>
+          <button class="send-btn" id="sendBtn" aria-label="Enviar mensagem" title="Enviar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script src="../JS/global.js"></script>
   <script src="../JS/chat.js"></script>

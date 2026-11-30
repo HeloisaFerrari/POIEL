@@ -91,7 +91,32 @@ router.get('/chat/contatos', autenticar, async (req, res) => {
         ORDER BY nome_completo`,
       [Array.from(ids)]
     );
-    res.json({ contatos: usuarios.rows });
+
+    // última mensagem de cada conversa, para mostrar a prévia na lista
+    const salasDosContatos = usuarios.rows.map(u => gerarIdSala(eu, u.id));
+    const ultimas = await pool.query(
+      `SELECT DISTINCT ON (chat_rooms) chat_rooms, idmessage, idsender, content
+         FROM public.messages
+        WHERE chat_rooms = ANY($1::bigint[])
+          AND ("delete" IS NULL OR "delete" = 0)
+        ORDER BY chat_rooms, idmessage DESC`,
+      [salasDosContatos]
+    );
+    const ultimaPorSala = new Map(ultimas.rows.map(m => [Number(m.chat_rooms), m]));
+
+    const contatos = usuarios.rows.map(u => {
+      const ultima = ultimaPorSala.get(gerarIdSala(eu, u.id));
+      return {
+        ...u,
+        ultima_mensagem: ultima ? ultima.content : null,
+        ultima_minha: ultima ? ultima.idsender === eu : false,
+        ultima_id: ultima ? Number(ultima.idmessage) : 0
+      };
+    });
+    // conversas com mensagem mais recente primeiro; as sem mensagem ficam no fim, por nome
+    contatos.sort((a, b) => b.ultima_id - a.ultima_id);
+
+    res.json({ contatos });
   } catch (erro) {
     console.error(erro);
     res.status(500).json({ erro: 'Erro ao carregar os contatos' });

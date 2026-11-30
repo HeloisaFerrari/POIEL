@@ -1,5 +1,5 @@
 // ============================================================
-// POIEL — Mensagens
+// POIEL — Chat
 // Usa o mesmo login do resto do site: o token e o usuário que o login.js
 // guarda no localStorage. URL_API vem do global.js.
 // ============================================================
@@ -7,36 +7,44 @@
 const token = localStorage.getItem('token');
 const usuarioAtual = JSON.parse(localStorage.getItem('usuario') || 'null');
 
-let contatoAtivo = null;
-let ultimaMsgId = 0;
-let timerPolling = null;
-
-const $ = id => document.getElementById(id);
-
 // Sem login, não tem chat: vai para a tela de login
 if (!token || !usuarioAtual) {
   window.location.href = 'cadastroLogin.html';
 }
 
-// Login vencido ou inválido: limpa e volta para a tela de login
+const THEME_KEY = 'poiel-chat-tema';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+const EMOJIS = ['😀','😂','😍','👍','🙏','🎉','❤️','😎','🤔','👏','🔥','😅','🙌','📚','📖','✨'];
+
+let contatos = [];        // [{ id, nome, email, curso_tecnico, modulo, ultima_mensagem, ultima_minha }]
+let ativo = null;         // e-mail do contato com a conversa aberta
+let ultimaMsgId = 0;
+let timerConversa = null;
+let enviando = false;
+
+const $ = id => document.getElementById(id);
+const app = $('app');
+const convList = $('convList');
+const messagesEl = $('messages');
+const inputEl = $('input');
+const sendBtn = $('sendBtn');
+const themeBtn = $('themeBtn');
+
+// ============================================================
+// 1. CONVERSA COM O SERVIDOR
+// ============================================================
 function sessaoExpirada() {
-  clearInterval(timerPolling);
+  clearInterval(timerConversa);
   localStorage.removeItem('token');
   localStorage.removeItem('usuario');
   window.location.href = 'cadastroLogin.html';
 }
 
-// ============================================================
-// 1. CAMADA DE API
-// ============================================================
 async function chamarApi(rota, opcoes = {}) {
   try {
     const resposta = await fetch(`${URL_API}${rota}`, {
       ...opcoes,
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + token
-      }
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }
     });
     if (resposta.status === 401) {
       sessaoExpirada();
@@ -49,157 +57,292 @@ async function chamarApi(rota, opcoes = {}) {
     return { erro: 'Não foi possível conectar ao servidor.' };
   }
 }
-
 const api = {
   get: rota => chamarApi(rota),
   post: (rota, corpo) => chamarApi(rota, { method: 'POST', body: JSON.stringify(corpo) })
 };
 
 // ============================================================
-// 2. ENTRADA
+// 2. AJUDANTES
 // ============================================================
-if (token && usuarioAtual) {
-  $('app').hidden = false;
-  $('usuario-logado').textContent = usuarioAtual.nome || usuarioAtual.email;
-  carregarContatos();
+function normEmail(s) { return String(s || '').trim().toLowerCase(); }
+function hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+function corDe(email) { return 'hsl(' + (hashStr(email) % 360) + ',45%,40%)'; }
+function iniciais(nome, email) {
+  const base = nome && nome.trim() ? nome.trim() : String(email || '?').split('@')[0];
+  const partes = base.split(/[\s._-]+/).filter(Boolean);
+  // primeira letra do primeiro e do último nome: "Sofia Miotto" → "SM"
+  const letras = partes.length > 1 ? partes[0][0] + partes[partes.length - 1][0] : partes[0].slice(0, 2);
+  return letras.toUpperCase() || '?';
 }
+function pintarAvatar(el, nome, email) {
+  el.style.background = corDe(email);
+  el.textContent = iniciais(nome, email);
+}
+function contatoAtivo() { return contatos.find(c => c.email === ativo); }
 
 // ============================================================
-// 3. CONTATOS
+// 3. LISTA DE CONVERSAS
 // ============================================================
-$('form-contato').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('contato-erro').textContent = '';
-  const email = $('contato-email').value.trim();
-  if (!email) return;
-
-  const r = await api.post('/chat/contatos', { email });
-  if (r.erro) {
-    $('contato-erro').textContent = r.erro;
-    return;
-  }
-  $('contato-email').value = '';
-  await carregarContatos();
-});
-
 async function carregarContatos() {
   const r = await api.get('/chat/contatos');
   if (r.erro) {
-    $('contato-erro').textContent = r.erro;
+    if (!contatos.length) {
+      convList.innerHTML = '';
+      const li = document.createElement('li');
+      li.className = 'sb-empty';
+      li.textContent = r.erro;
+      convList.append(li);
+    }
+    return;
+  }
+  contatos = r.contatos || [];
+  renderConversas();
+}
+
+function renderConversas() {
+  const q = normEmail($('searchInput').value);
+  convList.innerHTML = '';
+
+  if (!contatos.length) {
+    const li = document.createElement('li');
+    li.className = 'sb-empty';
+    li.textContent = 'Nenhuma conversa ainda. Clique em + para falar com alguém pelo e-mail. Quem tem troca de livro com você aparece aqui sozinho.';
+    convList.append(li);
     return;
   }
 
-  $('lista-contatos').innerHTML = '';
-  (r.contatos || []).forEach(c => {
-    const li = document.createElement('li');
-    if (contatoAtivo && contatoAtivo.email === c.email) li.classList.add('ativo');
+  contatos
+    .filter(c => !q || (c.nome || '').toLowerCase().includes(q) || c.email.includes(q))
+    .forEach(c => {
+      const li = document.createElement('li');
+      li.className = 'conv' + (c.email === ativo ? ' active' : '');
+      li.tabIndex = 0;
 
-    const avatar = document.createElement('span');
-    avatar.className = 'avatar';
-    avatar.style.background = corDe(c.email);
-    avatar.textContent = '🐈';
+      const av = document.createElement('span');
+      av.className = 'avatar';
+      pintarAvatar(av, c.nome, c.email);
 
-    const info = document.createElement('div');
-    info.className = 'contato-info';
+      const corpo = document.createElement('div');
+      corpo.className = 'conv-body';
+      const nome = document.createElement('span');
+      nome.className = 'conv-name';
+      nome.textContent = c.nome || c.email;
+      const prev = document.createElement('span');
+      prev.className = 'conv-prev';
+      prev.textContent = c.ultima_mensagem
+        ? (c.ultima_minha ? 'Você: ' : '') + c.ultima_mensagem
+        : (c.curso_tecnico ? `${c.curso_tecnico} • ${c.modulo || ''}` : 'Nenhuma mensagem');
 
-    const nome = document.createElement('strong');
-    nome.textContent = c.nome || c.email;
-
-    const detalhe = document.createElement('small');
-    detalhe.textContent = c.curso_tecnico
-      ? `${c.curso_tecnico} • ${c.modulo || ''}`
-      : c.email;
-
-    info.appendChild(nome);
-    info.appendChild(detalhe);
-    li.appendChild(avatar);
-    li.appendChild(info);
-
-    li.addEventListener('click', () => abrirChat(c, li));
-    $('lista-contatos').appendChild(li);
-  });
+      corpo.append(nome, prev);
+      li.append(av, corpo);
+      li.addEventListener('click', () => abrirConversa(c.email));
+      li.addEventListener('keydown', e => { if (e.key === 'Enter') abrirConversa(c.email); });
+      convList.append(li);
+    });
 }
 
-function corDe(email) {
-  let h = 0;
-  for (const ch of email) h = (h * 31 + ch.charCodeAt(0)) % 360;
-  return `hsl(${h}, 45%, 82%)`;
-}
+$('searchInput').addEventListener('input', renderConversas);
 
 // ============================================================
-// 4. CONVERSA (busca mensagens novas a cada 2,5 s)
+// 4. CONVERSA ABERTA (busca mensagens novas a cada 2,5 s)
 // ============================================================
-async function abrirChat(contato, li) {
-  document.querySelectorAll('#lista-contatos li').forEach(x => x.classList.remove('ativo'));
-  li.classList.add('ativo');
-
-  contatoAtivo = contato;
+async function abrirConversa(email) {
+  ativo = email;
   ultimaMsgId = 0;
-  $('mensagens').innerHTML = '';
-  $('msg-erro').textContent = '';
+  const c = contatoAtivo();
 
-  const subtitulo = contato.curso_tecnico ? ` (${contato.curso_tecnico})` : '';
-  $('chat-cabecalho').textContent = `🐈 ${contato.nome || contato.email}${subtitulo}`;
+  $('emptyState').hidden = true;
+  $('chatArea').hidden = false;
+  app.classList.add('chat-open');
 
-  $('campo-msg').disabled = false;
-  $('btn-enviar').disabled = false;
-  $('campo-msg').focus();
+  pintarAvatar($('peerAvatar'), c.nome, c.email);
+  $('peerName').textContent = c.nome || c.email;
+  $('peerStatus').textContent = c.curso_tecnico ? `${c.curso_tecnico} • ${c.modulo || ''}` : c.email;
+  messagesEl.innerHTML = '';
+  mostrarAjuda();
+  renderConversas();
 
-  clearInterval(timerPolling);
+  clearInterval(timerConversa);
   await buscarNovasMensagens();
-  timerPolling = setInterval(buscarNovasMensagens, 2500);
+  timerConversa = setInterval(buscarNovasMensagens, 2500);
+  inputEl.focus();
 }
 
 async function buscarNovasMensagens() {
-  if (!contatoAtivo) return;
-  const conversa = contatoAtivo.email;
-  const r = await api.get(
-    `/chat/mensagens?com=${encodeURIComponent(conversa)}&depois=${ultimaMsgId}`
-  );
+  if (!ativo) return;
+  const conversa = ativo;
+  const r = await api.get(`/chat/mensagens?com=${encodeURIComponent(conversa)}&depois=${ultimaMsgId}`);
   // se a pessoa trocou de conversa enquanto esperava, ignora a resposta antiga
-  if (r.erro || !contatoAtivo || contatoAtivo.email !== conversa) return;
+  if (r.erro || ativo !== conversa) return;
 
-  (r.mensagens || []).forEach(m => {
-    if (m.id <= ultimaMsgId) return; // evita mostrar a mesma mensagem duas vezes
-    renderMsg(m);
-    ultimaMsgId = m.id;
-  });
-
-  if (r.mensagens && r.mensagens.length > 0) {
-    $('mensagens').scrollTop = $('mensagens').scrollHeight;
-  }
-}
-
-function renderMsg(m) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + (m.minha ? 'enviada' : 'recebida');
-
-  const spanTexto = document.createElement('span');
-  spanTexto.textContent = m.texto;
-  div.appendChild(spanTexto);
-
-  if (m.hora) {
-    const spanHora = document.createElement('span');
-    spanHora.className = 'hora';
-    spanHora.textContent = m.hora;
-    div.appendChild(spanHora);
-  }
-
-  $('mensagens').appendChild(div);
-}
-
-$('form-msg').addEventListener('submit', async e => {
-  e.preventDefault();
-  const texto = $('campo-msg').value.trim();
-  if (!texto || !contatoAtivo) return;
-
-  $('msg-erro').textContent = '';
-  $('campo-msg').value = '';
-  const r = await api.post('/chat/mensagens', { para: contatoAtivo.email, texto });
-  if (r.erro) {
-    $('msg-erro').textContent = r.erro;
-    $('campo-msg').value = texto; // devolve o texto para a pessoa não perder o que escreveu
+  const novas = (r.mensagens || []).filter(m => m.id > ultimaMsgId);
+  if (ultimaMsgId === 0 && novas.length === 0 && !messagesEl.children.length) {
+    const vazio = document.createElement('div');
+    vazio.className = 'messages-vazio';
+    vazio.textContent = 'Nenhuma mensagem ainda. Diga oi! 👋';
+    messagesEl.append(vazio);
     return;
   }
+  if (!novas.length) return;
+
+  const vazio = messagesEl.querySelector('.messages-vazio');
+  if (vazio) vazio.remove();
+
+  novas.forEach(m => {
+    const row = document.createElement('div');
+    row.className = 'bubble-row' + (m.minha ? ' out' : '');
+    const bub = document.createElement('div');
+    bub.className = 'bubble';
+    bub.textContent = m.texto; // textContent: nunca innerHTML com texto de usuário
+    row.append(bub);
+    messagesEl.append(row);
+    ultimaMsgId = m.id;
+  });
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+
+  // atualiza a prévia da última mensagem na lista
+  const ultima = novas[novas.length - 1];
+  const c = contatoAtivo();
+  if (c) { c.ultima_mensagem = ultima.texto; c.ultima_minha = ultima.minha; renderConversas(); }
+}
+
+$('backBtn').addEventListener('click', () => app.classList.remove('chat-open'));
+
+// ============================================================
+// 5. ENVIAR MENSAGEM
+// ============================================================
+function mostrarAjuda(erro) {
+  const ajuda = $('composerHelp');
+  ajuda.textContent = erro || 'Enter envia · Shift+Enter quebra a linha';
+  ajuda.classList.toggle('erro', !!erro);
+}
+
+async function enviar() {
+  const texto = inputEl.value.trim();
+  if (!texto || !ativo || enviando) return;
+
+  enviando = true;
+  sendBtn.disabled = true;
+  mostrarAjuda();
+  const r = await api.post('/chat/mensagens', { para: ativo, texto });
+  enviando = false;
+  sendBtn.disabled = false;
+
+  if (r.erro) {
+    mostrarAjuda(r.erro); // o texto continua na caixa para a pessoa não perder o que escreveu
+    return;
+  }
+  inputEl.value = '';
+  inputEl.style.height = 'auto';
   await buscarNovasMensagens();
+  inputEl.focus();
+}
+
+inputEl.addEventListener('input', () => {
+  inputEl.style.height = 'auto';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
 });
+inputEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(); }
+});
+sendBtn.addEventListener('click', enviar);
+
+// Emojis
+const emojiPanel = $('emojiPanel');
+EMOJIS.forEach(em => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = em;
+  b.setAttribute('aria-label', 'Inserir ' + em);
+  b.addEventListener('click', () => {
+    const s = inputEl.selectionStart, f = inputEl.selectionEnd;
+    inputEl.value = inputEl.value.slice(0, s) + em + inputEl.value.slice(f);
+    inputEl.focus();
+    inputEl.setSelectionRange(s + em.length, s + em.length);
+    emojiPanel.classList.remove('open');
+  });
+  emojiPanel.append(b);
+});
+$('emojiBtn').addEventListener('click', () => emojiPanel.classList.toggle('open'));
+
+// ============================================================
+// 6. NOVA CONVERSA (pelo e-mail de alguém cadastrado)
+// ============================================================
+const modal = $('newChatModal');
+const newEmail = $('newEmail');
+const newSubmit = $('newSubmit');
+const emailError = $('emailError');
+
+function abrirModal() {
+  modal.classList.add('open');
+  newEmail.value = '';
+  emailError.textContent = '';
+  newSubmit.disabled = true;
+  setTimeout(() => newEmail.focus(), 0);
+}
+function fecharModal() { modal.classList.remove('open'); }
+
+function validarEmail() {
+  const e = normEmail(newEmail.value);
+  if (!e) return '';
+  if (!EMAIL_RE.test(e)) return 'E-mail inválido';
+  if (e === normEmail(usuarioAtual.email)) return 'Esse e-mail é o seu!';
+  return null; // ok
+}
+newEmail.addEventListener('input', () => {
+  const erro = validarEmail();
+  newSubmit.disabled = erro !== null;
+  emailError.textContent = erro || '';
+});
+$('newChatBtn').addEventListener('click', abrirModal);
+$('newCancel').addEventListener('click', fecharModal);
+modal.addEventListener('click', e => { if (e.target === modal) fecharModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) fecharModal(); });
+
+$('newChatForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (validarEmail() !== null) return;
+  const email = normEmail(newEmail.value);
+
+  // já é contato: só abre a conversa
+  if (contatos.some(c => c.email === email)) { fecharModal(); abrirConversa(email); return; }
+
+  newSubmit.disabled = true;
+  const r = await api.post('/chat/contatos', { email });
+  if (r.erro) {
+    emailError.textContent = r.erro;
+    newSubmit.disabled = false;
+    return;
+  }
+  fecharModal();
+  await carregarContatos();
+  abrirConversa(normEmail(r.email));
+});
+
+// ============================================================
+// 7. TEMA CLARO / ESCURO
+// ============================================================
+function aplicarTema(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀' : '◐';
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+}
+themeBtn.addEventListener('click', () => {
+  aplicarTema(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+let temaSalvo = null;
+try { temaSalvo = localStorage.getItem(THEME_KEY); } catch (e) {}
+aplicarTema(temaSalvo === 'dark' ? 'dark' : 'light');
+
+// ============================================================
+// 8. INÍCIO
+// ============================================================
+if (token && usuarioAtual) {
+  app.hidden = false;
+  $('meName').textContent = usuarioAtual.nome || usuarioAtual.email;
+  $('meEmail').textContent = usuarioAtual.email || '';
+  pintarAvatar($('meAvatar'), usuarioAtual.nome, usuarioAtual.email || '');
+  carregarContatos();
+  setInterval(carregarContatos, 15000); // novas conversas aparecem sozinhas
+}

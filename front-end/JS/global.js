@@ -20,8 +20,9 @@ const NAV_POIEL = `
             <li><a href="index.html">Principal</a></li>
             <li><a href="paginadetroca.html">Minhas Trocas</a></li>
             <li><a href="chat.html">Chat</a></li>
-            <li><a href="cadastrousuario.html">Cadastro</a></li>
+            <li><a href="cadastrolivro.html">Cadastro Livro</a></li>
             <li><a href="sobrenos.html">Sobre nós</a></li>
+            <li><a href="perfilusuario.html">Meu Perfil</a></li>
         </ul>
     </div>
 </nav>`;
