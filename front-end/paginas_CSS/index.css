@@ -1,19 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
  
         :root{
-            --sage: #B5D19A;
-            --light-sage: #8DB873;
-            --moss-sage: #5F9A5A;
-            --olive-sage: #3F7F47;
-            --forest-sage: #2A5F36;
-            --deep-sage: #1B4326;
-            --fundo: #f4f7f0;
-            --card: #ffffff;
+            /* paleta oficial do POIEL (a mesma do Cadastro de Livros); os nomes antigos continuam */
+            --sage: #9cb6ad;
+            --light-sage: #9cb6ad;
+            --moss-sage: #4a5f5a;
+            --olive-sage: #314938;
+            --forest-sage: #314938;
+            --deep-sage: #314938;
+            --fundo: #e8e6df;
+            --card: #f4f3ee;
+            --salvia-clara: #dbe4e0;   /* verde-sálvia bem clarinho, para caixas e chips */
         }
  
-        *{ margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+        *{ margin: 0; padding: 0; box-sizing: border-box; font-family: "DM Sans", system-ui, sans-serif; }
  
-        body{ min-height: 100vh; background-color: var(--fundo); color: var(--deep-sage); }
+        body{
+            min-height: 100vh;
+            color: var(--deep-sage);
+            /* mesmo fundo do Cadastro de Livros: bege com bolinhas */
+            background-color: var(--fundo);
+            background-image: radial-gradient(var(--sage) 1px, transparent 1.2px);
+            background-size: 26px 26px;
+        }
  
         /* NAVBAR (igual à página de troca) */
         .navbar{ background-color: var(--forest-sage); }
@@ -25,24 +34,26 @@
         .navbar-toggler-icon{ filter: invert(1); }
  
         /* TÍTULOS */
-        .titulo-pagina h1{ font-size: 32px; font-weight: 700; color: var(--forest-sage); }
-        .titulo-pagina p{ color: var(--moss-sage); }
-        .titulo-secao{ font-size: 22px; font-weight: 700; color: var(--forest-sage); }
+        .titulo-pagina h1{ font-family: "Fraunces", Georgia, serif; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.01em; color: var(--forest-sage); }
+        .titulo-pagina p{ color: var(--moss-sage); font-size: 1.05rem; }
+        .titulo-secao{ font-family: "Fraunces", Georgia, serif; font-size: 26px; font-weight: 700; color: var(--forest-sage); }
  
         .caixa-info{
-            background-color: #dcebd2;
+            background-color: var(--card);
+            border-left: 6px solid var(--moss-sage);
             border-radius: 14px;
             padding: 18px 22px;
             color: var(--forest-sage);
+            box-shadow: 0 4px 0 var(--sage);
         }
  
         /* BUSCA E GÊNEROS */
-        .busca .form-control{ border-radius: 10px; border: 1px solid #cddbc4; }
-        .busca .form-control:focus{ border-color: var(--olive-sage); box-shadow: 0 0 0 .2rem rgba(63,127,71,.2); }
+        .busca .form-control{ border-radius: 10px; border: 1px solid var(--sage); }
+        .busca .form-control:focus{ border-color: var(--olive-sage); box-shadow: 0 0 0 .2rem rgba(156, 182, 173, .45); }
  
         .chip{
-            background-color: #ffffff;
-            border: 1px solid #cddbc4;
+            background-color: var(--card);
+            border: 1px solid var(--sage);
             color: var(--deep-sage);
             font-size: 14px;
             font-weight: 500;
@@ -64,7 +75,8 @@
         .card-livro{
             position: relative;
             background-color: var(--card);
-            border: 1px solid #dfe8d8;
+            border: 1px solid rgba(156, 182, 173, .55);
+            box-shadow: 0 4px 0 var(--sage);
             border-radius: 16px;
             overflow: hidden;
             cursor: pointer;
@@ -72,7 +84,7 @@
             padding: 0;
             transition: 0.3s;
         }
-        .card-livro:hover{ border-color: var(--light-sage); transform: translateY(-3px); }
+        .card-livro:hover{ border-color: var(--moss-sage); transform: translateY(-3px); box-shadow: 0 6px 0 var(--sage), 0 14px 24px -12px rgba(49, 73, 56, .4); }
 
         /* etiqueta com o estado de conservação, no canto da capa */
         .badge-estado{
@@ -88,7 +100,7 @@
         }
 
         .capa-livro{
-            background-color: #eaf1e4;
+            background-color: var(--fundo);
             padding: 18px 0;
             display: flex;
             justify-content: center;
@@ -99,7 +111,7 @@
             object-fit: cover;
             border-radius: 6px;
             box-shadow: 0 6px 14px rgba(0,0,0,0.25);
-            background-color: #dcebd2;
+            background-color: var(--salvia-clara);
         }
         .capa-fallback{
             display: flex; align-items: center; justify-content: center;
@@ -108,12 +120,13 @@
         }
         .card-livro .corpo{ padding: 12px 14px 14px; }
         .card-livro h3{
-            font-size: 16px; font-weight: 700; color: var(--deep-sage);
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 17px; font-weight: 600; color: var(--deep-sage);
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
             overflow: hidden; min-height: 2.6em; /* títulos de 1 ou 2 linhas ficam alinhados */
         }
         .detalhes{ font-size: 14px; color: var(--moss-sage); margin-bottom: 4px; }
-        .estrelas{ color: #c08a4a; }
+        .estrelas{ color: #b9824c; }
  
 
         /* PAGINAÇÃO */
@@ -126,8 +139,8 @@
             min-width: 40px; height: 40px;
             padding: 0 12px;
             border-radius: 10px;
-            border: 1px solid #cddbc4;
-            background-color: #ffffff;
+            border: 1px solid var(--sage);
+            background-color: var(--card);
             color: var(--deep-sage);
             font-weight: 600;
             transition: 0.3s;
@@ -141,18 +154,19 @@
  
         /* BOTÕES */
         .btn-chat{
-            background-color: var(--olive-sage);
-            border: 2px solid var(--olive-sage);
-            color: #ffffff;
+            background-color: var(--forest-sage);
+            border: 2px solid var(--forest-sage);
+            color: var(--card);
             font-weight: 600;
-            border-radius: 10px;
-            transition: 0.4s;
+            border-radius: 12px;
+            box-shadow: 0 3px 0 #263a2c;
+            transition: background-color .25s, border-color .25s, color .25s;
         }
-        .btn-chat:hover{ background-color: transparent; color: var(--forest-sage); }
-        .btn-chat:disabled{ background-color: #b9c7b0; border-color: #b9c7b0; color: #ffffff; }
+        .btn-chat:hover{ background-color: var(--moss-sage); border-color: var(--moss-sage); color: var(--card); }
+        .btn-chat:disabled{ background-color: var(--sage); border-color: var(--sage); color: #ffffff; }
         .btn-avaliar{
-            background-color: #ffffff;
-            border: 1px solid #cddbc4;
+            background-color: var(--card);
+            border: 1px solid var(--sage);
             color: var(--deep-sage);
             font-weight: 600;
             border-radius: 10px;
@@ -160,10 +174,10 @@
         .btn-avaliar:hover{ background-color: var(--sage); }
  
         /* MODAL */
-        .modal-content{ border-radius: 16px; border: none; }
-        .modal-header{ border-bottom: 1px solid #dfe8d8; }
-        .modal-title{ font-weight: 700; color: var(--forest-sage); }
-        .capas-modal{ background-color: #eaf1e4; border-radius: 12px; padding: 16px; display: flex; gap: 14px; justify-content: center; }
+        .modal-content{ border-radius: 18px; border: 2px solid var(--forest-sage); background-color: var(--card); box-shadow: 0 8px 0 var(--forest-sage); }
+        .modal-header{ border-bottom: 1px solid rgba(156, 182, 173, .55); }
+        .modal-title{ font-family: "Fraunces", Georgia, serif; font-weight: 700; color: var(--forest-sage); }
+        .capas-modal{ background-color: var(--fundo); border-radius: 12px; padding: 16px; display: flex; gap: 14px; justify-content: center; }
         .capas-modal img, .capas-modal .capa-fallback{ height: 200px; }
  
         .status{
@@ -172,16 +186,16 @@
             font-weight: 600;
             padding: 3px 10px;
             border-radius: 20px;
-            background-color: #dcebd2;
+            background-color: var(--salvia-clara);
             color: var(--forest-sage);
         }
  
         .livro-opcao{
             display: flex; align-items: center; gap: 12px;
-            border: 1px solid #dfe8d8; border-radius: 12px;
+            border: 1px solid rgba(156, 182, 173, .55); border-radius: 12px;
             padding: 10px 14px; margin-bottom: 8px; cursor: pointer;
         }
-        .livro-opcao:has(input:checked){ border-color: var(--olive-sage); background-color: #f1f7ec; }
+        .livro-opcao:has(input:checked){ border-color: var(--olive-sage); background-color: var(--salvia-clara); }
         .btn-mais{
             width: 100%;
             border: 2px dashed var(--light-sage);
@@ -193,15 +207,15 @@
             display: block;
             text-align: center;
         }
-        .btn-mais:hover{ background-color: #f1f7ec; color: var(--forest-sage); }
+        .btn-mais:hover{ background-color: var(--salvia-clara); color: var(--forest-sage); }
  
-        footer{ background-color: var(--deep-sage); color: #ffffff; font-size: larger; }
+        footer{ background-color: var(--deep-sage); color: var(--fundo); }
 /* ===== Regras que só existiam na versão antiga (Páginas_CSS/index.css) ===== */
 .card-livro:focus-visible {
     outline: 3px solid var(--light-sage);
     outline-offset: 3px;
 }
-.btn-chat:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--deep-sage); }
+.btn-chat:active { transform: translateY(2px); box-shadow: 0 1px 0 #263a2c; }
 .capas-modal .capa-fallback { height: 200px; }
 .livro-opcao:hover { transform: translateX(3px); }
 

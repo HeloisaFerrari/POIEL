@@ -12,7 +12,7 @@ const URL_API = (location.hostname === "localhost" || location.hostname === "127
 const NAV_POIEL = `
 <nav class="nav-poiel" aria-label="Navegação principal">
     <div class="nav-conteudo">
-        <a class="nav-marca" href="index.html">POIEL</a>
+        <a class="nav-marca" href="index.html" aria-label="POIEL, página principal"><img class="nav-logo" src="../img/logo-poiel.png" alt="POIEL"></a>
         <button class="nav-botao" id="nav-botao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
             <span></span><span></span><span></span>
         </button>
@@ -29,7 +29,8 @@ const NAV_POIEL = `
 
 const FOOTER_POIEL = `
 <footer class="footer-poiel">
-    <p>Sua próxima história pode estar na estante de alguém.</p>
+    <a class="footer-logo-img" href="index.html" aria-label="POIEL, página principal"><img src="../img/logo-poiel-completa.png" alt="Logo do POIEL"></a>
+    <p class="footer-frase">Sua próxima história pode estar na estante de alguém.</p>
 </footer>`;
 
 const slotNav = document.getElementById('poiel-navbar');

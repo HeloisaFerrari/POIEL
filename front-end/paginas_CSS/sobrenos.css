@@ -19,8 +19,6 @@ body {
 
 .thematic-card {
     background-color: #f4f3ee;
-    background-image: linear-gradient(transparent 95%, rgba(156, 182, 173, 0.38) 95%);
-    background-size: 100% 2.1rem;
     border-radius: 14px;
     padding: 1.25rem;
     box-shadow: inset 0 0 34px rgba(74, 95, 90, 0.14), 0 4px 0 #9cb6ad;
@@ -51,8 +49,6 @@ body {
 .footer-poiel p { margin: 0; }
 .thematic-card {
     background: #f4f3ee;
-    background-image: linear-gradient(transparent 95%, rgba(156, 182, 173, 0.38) 95%);
-    background-size: 100% 2.1rem;
     border-left: 6px solid #4a5f5a;
     border-radius: 14px;
     padding: 1.5rem;
@@ -108,22 +104,7 @@ body {
 }
 .page-head p { color: #4a5f5a; font-style: italic; }
 .thematic-card h3 {
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     margin: 0;
-    user-select: none;
-}
-
-.thematic-card h3::after {
-    content: "▾";
-    font-size: 1.25rem;
-    transition: transform 0.35s ease;
-}
-
-.thematic-card.is-open h3::after {
-    transform: rotate(180deg);
 }
 
 /* Efeito sanfona: anima a altura com grid-template-rows (0fr → 1fr) */
@@ -146,4 +127,106 @@ body {
 
 .thematic-body p {
     margin-top: 0.75rem;
+}
+/* ===== SEÇÃO "TRABALHO, TECNOLOGIA E PODER" =====
+   Fundo limpo e uniforme (sem as linhas de caderno), letras maiores e a mesma
+   tipografia das outras páginas: Fraunces nos títulos e DM Sans no texto. */
+.thematic-section {
+    background-color: #dbe4e0;           /* sálvia bem clarinha, lisa */
+    border-radius: 22px;
+    padding: 2rem 1.75rem 2.25rem;
+    margin: 2.5rem 0;
+    box-shadow: 0 6px 0 #9cb6ad;
+}
+.thematic-label {
+    display: inline-block;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f4f3ee;
+    background-color: #4a5f5a;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+}
+.thematic-section .about-h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #314938;
+    margin: 0.75rem 0 1.5rem;
+}
+.thematic-grid {
+    display: grid;
+    gap: 1rem;
+}
+.thematic-card {
+    background: #f4f3ee;
+    background-image: none;
+    border-left: 6px solid #4a5f5a;
+    border-radius: 14px;
+    padding: 0;
+    box-shadow: 0 4px 0 #9cb6ad;
+}
+.thematic-card:hover { transform: none; box-shadow: 0 4px 0 #9cb6ad; }
+
+/* o título inteiro é o botão que abre e fecha */
+.thematic-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: none;
+    border: none;
+    border-radius: 14px;
+    padding: 1.15rem 1.4rem;
+    cursor: pointer;
+    text-align: left;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    color: #314938;
+    -webkit-tap-highlight-color: transparent;
+}
+.thematic-toggle::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 3px solid #4a5f5a;
+    border-bottom: 3px solid #4a5f5a;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.35s ease;
+}
+.thematic-card.is-open .thematic-toggle::after { transform: translateY(25%) rotate(-135deg); }
+.thematic-toggle:hover { background-color: rgba(156, 182, 173, 0.18); }
+.thematic-toggle:focus-visible { outline: 3px solid #4a5f5a; outline-offset: 2px; }
+
+.thematic-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.4s ease, opacity 0.3s ease;
+}
+.thematic-card.is-open .thematic-body { grid-template-rows: 1fr; opacity: 1; }
+.thematic-body > div { overflow: hidden; min-height: 0; }
+.thematic-body p {
+    margin: 0;
+    padding: 0 1.4rem 1.35rem;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: #314938;
+}
+
+@media (max-width: 600px) {
+    .thematic-section { padding: 1.5rem 1rem 1.75rem; border-radius: 18px; }
+    .thematic-toggle { padding: 1rem 1.1rem; }
+    .thematic-body p { padding: 0 1.1rem 1.15rem; font-size: 1.02rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .thematic-body, .thematic-toggle::after { transition: none; }
 }

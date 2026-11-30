@@ -1,13 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-/* ============ CORES ============ */
+/* ============ CORES (paleta oficial, a mesma do Cadastro de Livros) ============ */
 :root{
-    --sage: #B5D19A;
-    --light-sage: #8DB873;
-    --moss-sage: #5F9A5A;
-    --olive-sage: #3F7F47;
-    --forest-sage: #1f582c;
-    --deep-sage: #1f582c;
+    --sage: #9cb6ad;
+    --light-sage: #9cb6ad;
+    --moss-sage: #4a5f5a;
+    --olive-sage: #4a5f5a;
+    --forest-sage: #314938;
+    --deep-sage: #314938;
+    --bege: #e8e6df;
+    --papel: #f4f3ee;
 }
 
 /* ============ BASE ============ */
@@ -15,17 +15,14 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    font-family: "DM Sans", system-ui, sans-serif;
 }
 
 body{
     min-height: 100vh;
     display: flex;
     flex-direction: column;          /* navbar em cima, footer embaixo */
-    background-image: url("../img/teladecadastrousuario.png");
-    background-size: cover;
-    background-position: center;
-    background-color: var(--sage);
+    background-color: var(--bege);
 }
 
 /* ============ NAVBAR ============ */
@@ -76,7 +73,13 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 32px 16px;
+    padding: 40px 16px;
+    /* Fundo: a imagem oficial do gato, inteira e sem distorcer */
+    background-color: var(--bege);
+    background-image: url("../img/fundo-login.png");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
 }
 
 .container-cadastro{
@@ -84,14 +87,17 @@ body{
     max-width: 100%;
     padding: 28px 36px;
     border: 2px solid var(--forest-sage);
-    border-radius: 10px;
+    border-radius: 18px;
     color: var(--forest-sage);
-    box-shadow: 0 0 10px var(--olive-sage);
-    background-color: #eef1e8;
+    background-color: var(--papel);
+    box-shadow: 0 8px 0 var(--forest-sage), 0 22px 40px -14px rgba(49, 73, 56, .55);
 }
 
 .container-cadastro h1{
-    font-size: 26px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     text-align: center;
 }
 
@@ -114,8 +120,8 @@ body{
 .input-box select{
     width: 100%;
     height: 100%;
-    background-color: transparent;
-    border: 2px solid var(--moss-sage);
+    background-color: #ffffff;
+    border: 2px solid var(--sage);
     border-radius: 40px;
     outline: none;
     font-size: 15px;
@@ -124,13 +130,13 @@ body{
 }
 
 .input-box input::placeholder{
-    color: var(--moss-sage);
+    color: rgba(74, 95, 90, .7);
 }
 
 .input-box input:focus,
 .input-box select:focus{
-    border-color: var(--olive-sage);
-    box-shadow: 0 0 6px var(--light-sage);
+    border-color: var(--moss-sage);
+    box-shadow: 0 0 0 3px rgba(156, 182, 173, .45);
 }
 
 /* select com o mesmo visual dos inputs */
@@ -188,20 +194,31 @@ body{
     width: 100%;
     margin-top: 8px;
     padding: 10px;
-    border-radius: 10px;
-    border: 2px solid var(--olive-sage);
-    background-color: var(--olive-sage);
-    color: #ffffff;
+    border-radius: 12px;
+    border: 2px solid var(--forest-sage);
+    background-color: var(--forest-sage);
+    color: var(--papel);
     font-size: 16px;
     font-weight: 600;
-    box-shadow: 0 0 8px var(--forest-sage);
-    transition: 0.5s;
+    box-shadow: 0 4px 0 #263a2c;
+    transition: background-color .25s, color .25s, transform .1s, box-shadow .1s;
     cursor: pointer;
 }
 
 .Cadastro:hover{
-    background-color: transparent;
-    color: var(--forest-sage);
+    background-color: var(--moss-sage);
+    border-color: var(--moss-sage);
+    color: var(--papel);
+}
+
+.Cadastro:active{
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #263a2c;
+}
+
+.Cadastro:disabled{
+    opacity: .7;
+    cursor: wait;
 }
 
 /* ---- link para o login ---- */
@@ -228,6 +245,34 @@ footer{
     text-align: center;
     padding: 22px 16px;
     font-size: 15px;
+}
+
+/* ============ OLHINHO: mostrar / ocultar senha ============ */
+.input-box .ver-senha{
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--moss-sage);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+.input-box .ver-senha:hover{ background-color: rgba(156, 182, 173, .35); color: var(--forest-sage); }
+.input-box .ver-senha:focus-visible{ outline: 2px solid var(--moss-sage); outline-offset: 1px; }
+.input-box .ver-senha i{
+    position: static;
+    transform: none;
+    font-size: 20px;
+    color: inherit;
 }
 
 /* ============ CELULAR ============ */

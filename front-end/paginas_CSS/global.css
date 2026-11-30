@@ -1,46 +1,98 @@
 /* ===== GLOBAL: navbar e footer iguais em todas as páginas do POIEL =====
-   Carregue SEMPRE por último no <head> (depois do Bootstrap/Tailwind e do CSS da página). */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+   Carregue SEMPRE por último no <head> (depois do Bootstrap/Tailwind e do CSS da página).
+   Paleta e tipografia seguem a página de Cadastro de Livros (a referência aprovada). */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-    --poiel-nav: #2A5F36;
-    --poiel-footer: #1B4326;
-    --poiel-sage: #B5D19A;
+    /* paleta oficial do POIEL */
+    --poiel-verde: #314938;     /* verde escuro: navbar, rodapé, títulos */
+    --poiel-musgo: #4a5f5a;     /* verde acinzentado: botões, detalhes */
+    --poiel-salvia: #9cb6ad;    /* verde claro: bordas, bolinhas do fundo */
+    --poiel-bege: #e8e6df;      /* fundo das páginas */
+    --poiel-papel: #f4f3ee;     /* cartões e campos */
+    --poiel-fonte-titulo: "Fraunces", Georgia, serif;
+    --poiel-fonte-texto: "DM Sans", system-ui, sans-serif;
+
+    /* nomes antigos, mantidos para não quebrar nada que ainda use */
+    --poiel-nav: var(--poiel-verde);
+    --poiel-footer: var(--poiel-verde);
+    --poiel-sage: var(--poiel-salvia);
 }
 
 /* Tira a margem padrão do navegador (era isso que deixava a navbar "solta" na página Sobre nós) */
 html, body { margin: 0; padding: 0; }
 
 /* ===== NAVBAR ===== */
-nav.nav-poiel, nav.nav-poiel * { box-sizing: border-box; font-family: "Poppins", sans-serif; }
-nav.nav-poiel { background-color: var(--poiel-nav); width: 100%; margin: 0; padding: 0; font-size: 16px; line-height: 1.5; }
-nav.nav-poiel .nav-conteudo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 12px 20px; margin: 0; }
-nav.nav-poiel .nav-marca { color: #fff; font-weight: 700; font-size: 20px; text-decoration: none; }
-nav.nav-poiel .nav-links { display: none; width: 100%; list-style: none; margin: 8px 0 0; padding: 0; }
+nav.nav-poiel, nav.nav-poiel * { box-sizing: border-box; font-family: var(--poiel-fonte-texto); }
+nav.nav-poiel {
+    background-color: var(--poiel-verde);
+    border-bottom: 4px solid var(--poiel-salvia);
+    width: 100%; margin: 0; padding: 0;
+    font-size: 16px; line-height: 1.5;
+}
+nav.nav-poiel .nav-conteudo {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    max-width: 1280px; margin: 0 auto; padding: 10px 20px;
+}
+
+/* Logo: a palavra "poiel" recortada da logo oficial, numa etiqueta de papel */
+nav.nav-poiel .nav-marca {
+    display: inline-flex; align-items: center;
+    background-color: var(--poiel-bege);
+    border-radius: 10px;
+    padding: 4px 10px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .22);
+    text-decoration: none;
+    transition: transform .2s ease;
+}
+nav.nav-poiel .nav-marca:hover { transform: rotate(-2deg) scale(1.03); }
+nav.nav-poiel .nav-logo { display: block; height: 38px; width: auto; }
+
+nav.nav-poiel .nav-links { display: none; width: 100%; list-style: none; margin: 10px 0 4px; padding: 0; }
 nav.nav-poiel .nav-links.aberto { display: block; }
 nav.nav-poiel .nav-links li { margin: 0; padding: 0; }
-nav.nav-poiel .nav-links a { display: block; color: #fff; font-size: 16px; font-weight: 400; text-decoration: none; padding: 8px 0; transition: color .3s; }
-nav.nav-poiel .nav-links a:hover { color: var(--poiel-sage); }
-nav.nav-poiel .nav-botao { background: none; border: 1px solid rgba(255,255,255,.6); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
-nav.nav-poiel .nav-botao span { display: block; width: 22px; height: 2px; background: #fff; margin: 4px 0; }
+nav.nav-poiel .nav-links a {
+    display: block; color: var(--poiel-papel);
+    font-size: 15px; font-weight: 500; letter-spacing: .01em;
+    text-decoration: none; padding: 9px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color .25s, border-color .25s;
+}
+nav.nav-poiel .nav-links a:hover,
+nav.nav-poiel .nav-links a.ativo { color: var(--poiel-salvia); }
+nav.nav-poiel .nav-botao { background: none; border: 1px solid rgba(244, 243, 238, .6); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+nav.nav-poiel .nav-botao span { display: block; width: 22px; height: 2px; background: var(--poiel-papel); margin: 4px 0; border-radius: 2px; }
 
 @media (min-width: 992px) {
     nav.nav-poiel .nav-botao { display: none; }
-    nav.nav-poiel .nav-conteudo { flex-wrap: nowrap; justify-content: flex-start; gap: 28px; }
-    nav.nav-poiel .nav-links { display: flex; width: auto; margin: 0; gap: 22px; }
-    nav.nav-poiel .nav-links a { padding: 0; }
+    nav.nav-poiel .nav-conteudo { flex-wrap: nowrap; justify-content: flex-start; gap: 36px; }
+    nav.nav-poiel .nav-links { display: flex; width: auto; margin: 0; gap: 26px; }
+    nav.nav-poiel .nav-links a { padding: 4px 2px; }
+    nav.nav-poiel .nav-links a:hover,
+    nav.nav-poiel .nav-links a.ativo { border-bottom-color: var(--poiel-salvia); }
 }
 
 /* ===== FOOTER ===== */
 footer.footer-poiel {
-    background-color: var(--poiel-footer);
-    border-top: 3px solid var(--poiel-sage);
+    background-color: var(--poiel-verde);
+    border-top: 4px solid var(--poiel-salvia);
     width: 100%;
     margin: 0;
-    padding: 14px 24px;
+    padding: 22px 24px;
     text-align: center;
-    font-family: "Poppins", sans-serif;
-    font-size: 13px;
+    font-family: var(--poiel-fonte-texto);
+    font-size: 14px;
     line-height: 1.5;
+    color: var(--poiel-bege);
 }
-footer.footer-poiel p { color: var(--poiel-sage); font-family: "Poppins", sans-serif; font-size: 13px; font-weight: 400; line-height: 1.5; margin: 0; padding: 0; }
+footer.footer-poiel p { color: var(--poiel-bege); font-family: var(--poiel-fonte-texto); font-size: 14px; font-weight: 400; line-height: 1.5; margin: 0; padding: 0; }
+
+/* Logo oficial no rodapé */
+footer.footer-poiel .footer-logo-img { display: inline-block; line-height: 0; margin-bottom: 10px; transition: transform .2s ease; }
+footer.footer-poiel .footer-logo-img:hover { transform: rotate(-2deg); }
+footer.footer-poiel .footer-logo-img img {
+    width: 76px; height: 76px;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
+}
+footer.footer-poiel .footer-frase { font-family: var(--poiel-fonte-titulo); font-style: italic; font-size: 15px; }

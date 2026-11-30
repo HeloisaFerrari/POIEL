@@ -11,7 +11,7 @@
 <body>
     <nav class="nav-poiel" aria-label="Navegação principal">
     <div class="nav-conteudo">
-        <a class="nav-marca" href="index.html">POIEL</a>
+        <a class="nav-marca" href="index.html" aria-label="POIEL, página principal"><img class="nav-logo" src="../img/logo-poiel.png" alt="POIEL"></a>
         <button class="nav-botao" id="nav-botao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
             <span></span><span></span><span></span>
         </button>
@@ -78,30 +78,42 @@
 
             <div class="thematic-grid">
                 <div class="thematic-card">
-                    <h3>Trabalho</h3>
-                    <p>O POIEL tem uma ligação com o trabalho, já que se trata do desenvolvimento e da manutenção de uma plataforma digital,
+                    <h3><button type="button" class="thematic-toggle" id="tema-btn-1" aria-expanded="false" aria-controls="tema-corpo-1">Trabalho</button></h3>
+                    <div class="thematic-body" id="tema-corpo-1" role="region" aria-labelledby="tema-btn-1">
+                        <div>
+                            <p>O POIEL tem uma ligação com o trabalho, já que se trata do desenvolvimento e da manutenção de uma plataforma digital,
                          que são atividades comuns em muitos campos profissionais. Com a criação do site, é possível entender melhor como o conhecimento 
                          técnico pode ser aplicado na prática e como é essencial ter profissionais qualificados para desenvolver essas soluções tecnológicas. 
                           O projeto também conecta os alunos a experiências que podem encontrar no mercado de trabalho.
                     </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="thematic-card">
-                    <h3>Tecnologia</h3>
-                    <p>A tecnologia está presente em todo o processo de criação do POIEL, desde a elaboração da interface até an organização das informações dos livros.
+                    <h3><button type="button" class="thematic-toggle" id="tema-btn-2" aria-expanded="false" aria-controls="tema-corpo-2">Tecnologia</button></h3>
+                    <div class="thematic-body" id="tema-corpo-2" role="region" aria-labelledby="tema-btn-2">
+                        <div>
+                            <p>A tecnologia está presente em todo o processo de criação do POIEL, desde a elaboração da interface até an organização das informações dos livros.
                          O objetivo do projeto, utilizando HTML, CSS e MySQL, é desenvolver uma plataforma que torne mais simples o cadastro, 
                          a busca e a troca de livros entre alunos do IFSC. Dessa forma, a tecnologia é utilizada para atender uma demanda da comunidade acadêmica, 
                          facilitando o acesso à leitura.
                     </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="thematic-card">
-                    <h3>Poder</h3>
-                    <p>O poder está relacionado à possibilidade de ampliar o acesso à informação e ao conhecimento. 
+                    <h3><button type="button" class="thematic-toggle" id="tema-btn-3" aria-expanded="false" aria-controls="tema-corpo-3">Poder</button></h3>
+                    <div class="thematic-body" id="tema-corpo-3" role="region" aria-labelledby="tema-btn-3">
+                        <div>
+                            <p>O poder está relacionado à possibilidade de ampliar o acesso à informação e ao conhecimento. 
                         Nem todos os estudantes possuem as mesmas condições para adquirir livros, e iniciativas de compartilhamento
                          podem contribuir para diminuir essas diferenças. Com o POIEL, buscamos oferecer mais oportunidades de acesso à leitura, 
                          permitindo que os livros circulem entre diferentes pessoas e que o conhecimento alcance mais estudantes.
                     </p>
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -150,10 +162,12 @@
         </div>
     </section>
     <footer class="footer-poiel">
-    <p>Sua próxima história pode estar na estante de alguém.</p>
+    <a class="footer-logo-img" href="index.html" aria-label="POIEL, página principal"><img src="../img/logo-poiel-completa.png" alt="Logo do POIEL"></a>
+    <p class="footer-frase">Sua próxima história pode estar na estante de alguém.</p>
 </footer>
 
 <script src="../JS/global.js"></script>
+<script src="../JS/sobrenos.js"></script>
 
 </body>
 </html>

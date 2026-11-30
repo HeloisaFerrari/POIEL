@@ -1,12 +1,30 @@
 :root {
-    --verde-escuro: #2c5f34;
-    --verde-medio: #3f7d4a;
-    --verde-texto: #5e9a68;
-    --verde-claro: #dfeacf;
-    --verde-cartao: #e9efe3;
-    --fundo: #f3f6ef;
-    --branco: #ffffff;
-    --borda: #d9e2d2;
+    /* paleta oficial do POIEL (a mesma do Cadastro de Livros); os nomes antigos continuam */
+    --verde-escuro: #314938;
+    --verde-medio: #4a5f5a;
+    --verde-texto: #4a5f5a;
+    --verde-claro: #dbe4e0;
+    --verde-cartao: #e8e6df;
+    --fundo: #e8e6df;
+    --branco: #f4f3ee;      /* "branco" dos cartões vira o papel do POIEL */
+    --borda: #9cb6ad;
+    --salvia: #9cb6ad;
+}
+
+/* mesmo fundo e tipografia do Cadastro de Livros */
+body {
+    background-color: var(--fundo);
+    background-image: radial-gradient(var(--salvia) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+    color: var(--verde-escuro);
+    font-family: "DM Sans", system-ui, sans-serif;
+}
+.perfil-pagina h1,
+.perfil-pagina h2,
+.perfil-pagina h3,
+.dialogo-perfil h2 {
+    font-family: "Fraunces", Georgia, serif;
+    letter-spacing: -0.01em;
 }
 
 .perfil-pagina {
@@ -17,7 +35,8 @@
 
 .perfil-pagina h1 {
     color: var(--verde-escuro);
-    font-size: 2.4rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
     margin: 0 0 8px;
 }
 
@@ -27,7 +46,9 @@
 }
 
 .perfil-aviso {
-    background: var(--verde-claro);
+    background: var(--branco);
+    border-left: 6px solid var(--verde-medio);
+    box-shadow: 0 4px 0 var(--salvia);
     border-radius: 14px;
     padding: 20px 24px;
     margin-bottom: 32px;
@@ -43,8 +64,9 @@
     align-items: center;
     gap: 28px;
     background: var(--branco);
-    border: 1px solid var(--borda);
+    border: 1px solid rgba(156, 182, 173, .55);
     border-radius: 16px;
+    box-shadow: 0 4px 0 var(--salvia);
     padding: 28px;
     margin-bottom: 24px;
 }
@@ -54,11 +76,14 @@
     width: 110px;
     height: 110px;
     border-radius: 50%;
-    background: var(--verde-escuro);
+    background: linear-gradient(145deg, #4a5f5a, #314938);
     color: var(--branco);
+    border: 4px solid var(--fundo);
+    box-shadow: 0 0 0 2px var(--salvia);
     display: flex;
     align-items: center;
     justify-content: center;
+    font-family: "Fraunces", Georgia, serif;
     font-size: 2.4rem;
     font-weight: 700;
     overflow: hidden; /* para a foto ficar redonda */
@@ -76,7 +101,7 @@
 
 .perfil-info p {
     margin: 4px 0;
-    color: #4a5a4c;
+    color: var(--verde-medio);
 }
 
 .perfil-info .perfil-bio {
@@ -99,14 +124,16 @@
     font: inherit;
     font-weight: 600;
     padding: 10px 20px;
-    border-radius: 10px;
+    border-radius: 12px;
     cursor: pointer;
+    transition: background-color .25s, color .25s;
 }
 
 .botao-verde {
     background: var(--verde-escuro);
     color: var(--branco);
     border: none;
+    box-shadow: 0 3px 0 #263a2c;
 }
 
 .botao-verde:hover { background: var(--verde-medio); }
@@ -128,7 +155,8 @@
 }
 
 .estatistica {
-    background: var(--verde-claro);
+    background: linear-gradient(145deg, #4a5f5a, #314938);
+    box-shadow: 0 6px 0 #263a2c;
     border-radius: 14px;
     padding: 20px;
     text-align: center;
@@ -136,13 +164,14 @@
 
 .estatistica span {
     display: block;
-    font-size: 2rem;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 2.2rem;
     font-weight: 700;
-    color: var(--verde-escuro);
+    color: var(--branco);
 }
 
 .estatistica small {
-    color: var(--verde-escuro);
+    color: var(--fundo);
     font-size: 0.95rem;
 }
 
@@ -169,7 +198,8 @@
 
 .livro-card {
     background: var(--branco);
-    border: 1px solid var(--borda);
+    border: 1px solid rgba(156, 182, 173, .55);
+    box-shadow: 0 4px 0 var(--salvia);
     border-radius: 14px;
     overflow: hidden;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -177,7 +207,7 @@
 
 .livro-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(44, 95, 52, 0.12);
+    box-shadow: 0 6px 0 var(--salvia), 0 14px 24px -12px rgba(49, 73, 56, .4);
 }
 
 .livro-capa-area {
@@ -245,9 +275,9 @@
 }
 
 .etiqueta.em-troca {
-    background: #f4e7c5;
-    color: #7a5a12;
-    border-color: #ead7a3;
+    background: #f6ece0;
+    color: #6b4a22;
+    border-color: #b9824c;
 }
 
 /* ---------- Responsivo ---------- */
@@ -276,9 +306,10 @@
     width: min(480px, 92vw);
     background: var(--branco);
     color: var(--verde-escuro);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    border: 2px solid var(--verde-escuro);
+    box-shadow: 0 8px 0 var(--verde-escuro), 0 20px 50px rgba(0, 0, 0, 0.25);
 }
-.dialogo-perfil::backdrop { background: rgba(27, 67, 38, 0.45); }
+.dialogo-perfil::backdrop { background: rgba(49, 73, 56, 0.5); }
 .dialogo-perfil form,
 .dialogo-perfil .dialogo-form { display: flex; flex-direction: column; gap: 16px; padding: 26px; }
 .dialogo-perfil h2 { margin: 0; font-size: 1.4rem; }
@@ -292,9 +323,12 @@
     padding: 10px 12px;
     border: 1px solid var(--borda);
     border-radius: 10px;
-    background: var(--fundo);
+    background: #ffffff;
     color: var(--verde-escuro);
 }
+.dialogo-perfil input[type="text"]:focus,
+.dialogo-perfil select:focus,
+.dialogo-perfil textarea:focus { outline: none; border-color: var(--verde-medio); box-shadow: 0 0 0 3px rgba(156, 182, 173, .45); }
 .dialogo-perfil textarea { resize: vertical; }
 .dialogo-perfil small { color: var(--verde-texto); }
 
@@ -304,7 +338,7 @@
     width: 84px; height: 84px;
     border-radius: 50%;
     overflow: hidden;
-    background: var(--verde-escuro);
+    background: linear-gradient(145deg, #4a5f5a, #314938);
     color: var(--branco);
     display: flex; align-items: center; justify-content: center;
     font-size: 1.8rem; font-weight: 700;

@@ -5,35 +5,42 @@ nav.nav-poiel .nav-links a.ativo{
 }
       
         :root{
-            --sage: #B5D19A;
-            --light-sage: #8DB873;
-            --moss-sage: #5F9A5A;
-            --olive-sage: #3F7F47;
-            --forest-sage: #2A5F36;
-            --deep-sage: #1B4326;
-            --fundo: #f4f7f0;      
-            --card: #ffffff;       
+            /* paleta oficial do POIEL (a mesma do Cadastro de Livros); os nomes antigos continuam */
+            --sage: #9cb6ad;
+            --light-sage: #9cb6ad;
+            --moss-sage: #4a5f5a;
+            --olive-sage: #314938;
+            --forest-sage: #314938;
+            --deep-sage: #314938;
+            --fundo: #e8e6df;
+            --card: #f4f3ee;
+            --salvia-clara: #dbe4e0;
         }
 
         body{
             min-height: 100vh;
-            background-color: var(--fundo);
             color: var(--deep-sage);
+            font-family: "DM Sans", system-ui, sans-serif;
+            /* mesmo fundo do Cadastro de Livros: bege com bolinhas */
+            background-color: var(--fundo);
+            background-image: radial-gradient(var(--sage) 1px, transparent 1.2px);
+            background-size: 26px 26px;
         }
         .secao{
             margin-bottom: 40px;
         }
         .titulo-secao{
-            font-size: 24px;
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 26px;
             font-weight: 700;
-            color: var(--forest-sage)para;
+            color: var(--forest-sage);
             margin-bottom: 16px;
             padding-bottom: 8px;
-            border-bottom: 2px solid #dfe8d8;
+            border-bottom: 2px solid rgba(156, 182, 173, .55);
         }
         .vazio{
             background-color: var(--card);
-            border: 1px dashed #cddbc4;
+            border: 1px dashed var(--sage);
             border-radius: 16px;
             padding: 32px 20px;
             text-align: center;
@@ -44,7 +51,9 @@ nav.nav-poiel .nav-links a.ativo{
 }
       
         .titulo-pagina h1{
-            font-size: 32px;
+            font-family: "Fraunces", Georgia, serif;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            letter-spacing: -0.01em;
             font-weight: 700;
             color: var(--forest-sage);
         }
@@ -54,22 +63,25 @@ nav.nav-poiel .nav-links a.ativo{
 
        
         .caixa-info{
-            background-color: #dcebd2;
+            background-color: var(--card);
+            border-left: 6px solid var(--moss-sage);
             border-radius: 14px;
             padding: 18px 22px;
             color: var(--forest-sage);
+            box-shadow: 0 4px 0 var(--sage);
         }
 
        
         .card-troca{
             background-color: var(--card);
-            border: 1px solid #dfe8d8;
+            border: 1px solid rgba(156, 182, 173, .55);
             border-radius: 16px;
+            box-shadow: 0 4px 0 var(--sage);
             overflow: hidden;       
         }
 
         .capa-livro{
-        background-color: #eaf1e4;
+        background-color: var(--fundo);
         padding: 20px 0;
         display: flex;
         justify-content: center;
@@ -87,7 +99,8 @@ nav.nav-poiel .nav-links a.ativo{
         }
 
         .card-troca h2{
-            font-size: 20px;
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 21px;
             font-weight: 700;
             color: var(--deep-sage);
         }
@@ -98,7 +111,7 @@ nav.nav-poiel .nav-links a.ativo{
             margin-bottom: 6px;
         }
 
-        .estrelas{ color: #c08a4a; }
+        .estrelas{ color: #b9824c; }
 
  
         .status{
@@ -109,27 +122,29 @@ nav.nav-poiel .nav-links a.ativo{
             border-radius: 20px;
             margin-bottom: 8px;
         }
-        .status-pendente{  background-color: #fbefd5; color: #8a5a12; }
-        .status-combinada{ background-color: #dcebd2; color: var(--forest-sage); }
-        .status-concluida{ background-color: #e3e8e0; color: #4c5a4a; }
-        .status-aguardando{ background-color: #e2ecf5; color: #25506f; }
+        .status-pendente{  background-color: #f1e3d2; color: #7a5228; }
+        .status-combinada{ background-color: var(--salvia-clara); color: var(--forest-sage); }
+        .status-concluida{ background-color: var(--fundo); color: var(--moss-sage); }
+        .status-aguardando{ background-color: #dfe7e5; color: #3c524d; }
 
 
         .btn-chat{
-            background-color: var(--olive-sage);
-            border: 2px solid var(--olive-sage);
-            color: #ffffff;
+            background-color: var(--forest-sage);
+            border: 2px solid var(--forest-sage);
+            color: var(--card);
             font-weight: 600;
-            border-radius: 10px;
-            transition: 0.4s;
+            border-radius: 12px;
+            box-shadow: 0 3px 0 #263a2c;
+            transition: background-color .25s, border-color .25s, color .25s;
         }
         .btn-chat:hover{
-            background-color: transparent;
-            color: var(--forest-sage);
+            background-color: var(--moss-sage);
+            border-color: var(--moss-sage);
+            color: var(--card);
         }
         .btn-avaliar{
-            background-color: #ffffff;
-            border: 1px solid #cddbc4;
+            background-color: var(--card);
+            border: 1px solid var(--sage);
             color: var(--deep-sage);
             font-weight: 600;
             border-radius: 10px;
@@ -156,13 +171,13 @@ nav.nav-poiel .nav-links a.ativo{
 
 .footer-poiel{
     background-color: var(--deep-sage);
-    color: #e8f1e0;
+    color: var(--fundo);
     padding: 40px 24px 20px;
     margin-top: 48px;
     text-align: left;
 }
 .footer-poiel a{
-    color: #e8f1e0;
+    color: var(--fundo);
     text-decoration: none;
 }
 .footer-poiel a:hover{
@@ -178,14 +193,25 @@ nav.nav-poiel .nav-links a.ativo{
     align-items: flex-start;
 }
 .footer-poiel .footer-logo{
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    display: inline-block;
+    line-height: 0;
+    transition: transform .2s ease;
+}
+.footer-poiel .footer-logo:hover{ transform: rotate(-2deg); }
+.footer-poiel .footer-logo img{
+    width: 84px;
+    height: 84px;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
+}
+.footer-poiel .footer-marca p{
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
 }
 .footer-poiel .footer-marca p{
     margin: 6px 0 0;
     font-size: 14px;
-    color: #e8f1e0;
+    color: var(--fundo);
 }
 .footer-poiel .footer-links{
     list-style: none;
@@ -201,7 +227,7 @@ nav.nav-poiel .nav-links a.ativo{
     margin: 0;
     font-size: 14px;
     max-width: 220px;
-    color: #e8f1e0;
+    color: var(--fundo);
 }
 .footer-poiel .footer-direitos{
     max-width: 1100px;
@@ -210,15 +236,15 @@ nav.nav-poiel .nav-links a.ativo{
     border-top: 1px solid rgba(255,255,255,0.2);
     text-align: center;
     font-size: 13px;
-    color: #e8f1e0;
+    color: var(--fundo);
 }
 
 /* ===== AVISOS E CAPA SEM IMAGEM ===== */
 .aviso{
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    background-color: #fbefd5;
-    border: 1px solid #ecd9ab;
-    color: #6b4a10;
+    background-color: #f6ece0;
+    border: 1px solid #b9824c;
+    color: #6b4a22;
     border-radius: 12px;
     padding: 12px 16px;
     margin-bottom: 10px;
@@ -231,6 +257,6 @@ nav.nav-poiel .nav-links a.ativo{
     padding: 12px;
     text-align: center;
     font-weight: 700;
-    background-color: #e8efe3;
+    background-color: var(--salvia-clara);
     color: var(--forest-sage);
 }
