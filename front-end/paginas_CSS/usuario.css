@@ -1,0 +1,232 @@
+/* ===== PÁGINA DE OUTRA PESSOA — mesma identidade do Cadastro de Livros ===== */
+:root {
+    --verde: #314938;
+    --musgo: #4a5f5a;
+    --salvia: #9cb6ad;
+    --salvia-clara: #dbe4e0;
+    --bege: #e8e6df;
+    --papel: #f4f3ee;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--verde);
+    font-family: "DM Sans", system-ui, sans-serif;
+    background-color: var(--bege);
+    background-image: radial-gradient(var(--salvia) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+}
+
+.usuario-pagina {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+}
+
+.usuario-voltar {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--musgo);
+    font-weight: 600;
+    text-decoration: none;
+}
+.usuario-voltar:hover { text-decoration: underline; }
+
+.usuario-estado {
+    background: var(--papel);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    color: var(--musgo);
+    box-shadow: 0 4px 0 var(--salvia);
+}
+
+/* ---------- Cartão da pessoa ---------- */
+.usuario-cartao {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: var(--papel);
+    border: 1px solid rgba(156, 182, 173, .55);
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 36px;
+    box-shadow: 0 6px 0 var(--salvia);
+}
+
+.usuario-avatar {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #4a5f5a, #314938);
+    color: var(--papel);
+    border: 4px solid var(--bege);
+    box-shadow: 0 0 0 2px var(--salvia);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+}
+.usuario-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.usuario-info { flex: 1; min-width: 0; }
+.usuario-info h1 {
+    margin: 0 0 8px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.usuario-info p { margin: 4px 0; color: var(--musgo); overflow-wrap: anywhere; }
+.usuario-info strong { color: var(--verde); }
+.usuario-info a { color: var(--musgo); text-decoration-color: var(--salvia); text-underline-offset: 3px; }
+.usuario-nota { color: #b9824c !important; margin-top: 8px !important; }
+.usuario-bio { margin-top: 10px !important; font-style: italic; }
+
+.usuario-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 220px;
+}
+
+.botao-verde,
+.botao-contorno {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color .25s, color .25s, transform .1s, box-shadow .1s;
+}
+.botao-verde {
+    background: var(--verde);
+    color: var(--papel);
+    border: none;
+    box-shadow: 0 3px 0 #263a2c;
+}
+.botao-verde:hover { background: var(--musgo); }
+.botao-verde:active { transform: translateY(2px); box-shadow: 0 1px 0 #263a2c; }
+.botao-verde:disabled { opacity: .7; cursor: wait; }
+.botao-contorno {
+    background: var(--papel);
+    color: var(--verde);
+    border: 1px solid var(--salvia);
+}
+.botao-contorno:hover { background: var(--salvia-clara); }
+
+.usuario-msg { margin: 0; min-height: 1.2em; font-size: .9rem; color: var(--musgo); text-align: center; }
+
+/* ---------- Livros ---------- */
+.usuario-secao {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(156, 182, 173, .7);
+}
+
+.usuario-livros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 22px;
+}
+
+.usuario-livro {
+    background: var(--papel);
+    border: 1px solid rgba(156, 182, 173, .55);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 0 var(--salvia);
+}
+
+.usuario-livro-capa {
+    position: relative;
+    background: var(--bege);
+    padding: 18px 0;
+    display: flex;
+    justify-content: center;
+}
+.usuario-livro-capa img,
+.usuario-livro-sem-capa {
+    height: 190px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .22);
+}
+.usuario-livro-sem-capa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    background: var(--salvia-clara);
+    font-size: .85rem;
+    font-weight: 600;
+}
+.usuario-livro-selo {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #f6ece0;
+    color: #6b4a22;
+    border: 1px solid #b9824c;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.usuario-livro-corpo { padding: 12px 14px 16px; }
+.usuario-livro-corpo h3 {
+    margin: 0 0 4px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+.usuario-livro-autor { margin: 0 0 10px; font-size: .9rem; color: var(--musgo); }
+
+.usuario-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.usuario-etiqueta {
+    font-size: .76rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--salvia);
+    color: var(--verde);
+}
+
+.usuario-vazio {
+    background: var(--papel);
+    border: 1px dashed var(--salvia);
+    border-radius: 16px;
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--musgo);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+    .usuario-pagina { padding: 20px 16px 48px; }
+    .usuario-cartao { flex-direction: column; text-align: center; padding: 24px 18px; }
+    .usuario-acoes { width: 100%; min-width: 0; }
+    .usuario-livros { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .usuario-livro-capa img,
+    .usuario-livro-sem-capa { height: 150px; }
+}

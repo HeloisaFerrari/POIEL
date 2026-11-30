@@ -156,8 +156,20 @@ async function abrirConversa(email) {
   $('chatArea').hidden = false;
   app.classList.add('chat-open');
 
+  // foto e nome no topo da conversa levam para a página da pessoa
+  const linkPerfil = 'usuario.html?id=' + Number(c.id);
   pintarAvatar($('peerAvatar'), c.nome, c.email);
+  $('peerAvatar').href = linkPerfil;
+  $('peerAvatar').setAttribute('aria-label', 'Ver perfil de ' + (c.nome || c.email));
+  $('peerName').href = linkPerfil;
   $('peerName').textContent = c.nome || c.email;
+  buscarFotoUsuario(c.id).then((foto) => {
+    if (!foto || ativo !== c.email) return;
+    const img = document.createElement('img');
+    img.src = foto;
+    img.alt = '';
+    $('peerAvatar').replaceChildren(img);
+  });
   $('peerStatus').textContent = c.curso_tecnico ? `${c.curso_tecnico} • ${c.modulo || ''}` : c.email;
   messagesEl.innerHTML = '';
   mostrarAjuda();
@@ -343,6 +355,30 @@ if (token && usuarioAtual) {
   $('meName').textContent = usuarioAtual.nome || usuarioAtual.email;
   $('meEmail').textContent = usuarioAtual.email || '';
   pintarAvatar($('meAvatar'), usuarioAtual.nome, usuarioAtual.email || '');
-  carregarContatos();
+  carregarContatos().then(abrirConversaDoLink);
   setInterval(carregarContatos, 15000); // novas conversas aparecem sozinhas
+}
+
+// chat.html?com=email ou chat.html?id=123: já abre (e cria, se precisar) a conversa com essa pessoa.
+// É assim que o botão "Conversar no chat" da página de uma pessoa e o "Abrir chat" das trocas chegam aqui.
+async function abrirConversaDoLink() {
+  const params = new URLSearchParams(location.search);
+  let email = normEmail(params.get('com'));
+  const id = Number(params.get('id'));
+  if (!email && !id) return;
+  history.replaceState(null, '', location.pathname); // tira o ?... do endereço
+
+  if (!email) {
+    const pessoa = await api.get(`/usuarios/${id}?sem_livros=1`);
+    if (pessoa.erro || pessoa.eu) return;
+    email = normEmail(pessoa.email);
+  }
+  if (!email || email === normEmail(usuarioAtual.email)) return;
+
+  if (!contatos.some(c => c.email === email)) {
+    const r = await api.post('/chat/contatos', { email });
+    if (r.erro) { mostrarAjuda(r.erro); return; }
+    await carregarContatos();
+  }
+  if (contatos.some(c => c.email === email)) abrirConversa(email);
 }

@@ -124,3 +124,10 @@ nav.nav-poiel { flex-shrink: 0; position: relative; z-index: 10; }
   .back-btn { display: inline-block; }
   .bubble { max-width: 82%; }
 }
+
+/* foto e nome no topo da conversa: levam para a página da pessoa */
+.avatar-link { text-decoration: none; overflow: hidden; transition: transform .15s ease; }
+.avatar-link:hover { transform: scale(1.06); }
+.avatar-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
+a.chat-name { color: var(--text); text-decoration: none; }
+a.chat-name:hover { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }

@@ -148,7 +148,13 @@
             $("mGenero").textContent = l.genero;
             $("mAutor").textContent = l.autor;
             $("mEstado").textContent = l.estado;
-            $("mDono").textContent = l.dono;
+            // foto e nome do dono levam para a página dele
+            $("mDonoAvatar").innerHTML = avatarUsuario(l.donoId, l.dono, "pequeno");
+            const linkDono = document.createElement("a");
+            linkDono.href = "usuario.html?id=" + Number(l.donoId);
+            linkDono.textContent = l.dono;
+            $("mDono").replaceChildren(linkDono);
+            carregarFotosUsuarios($("mDonoAvatar"));
             $("mEstrelas").textContent = estrelas(l.nota);
             $("mNota").textContent = l.nota.toFixed(1).replace(".", ",");
  

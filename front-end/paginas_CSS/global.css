@@ -89,3 +89,30 @@ footer.footer-poiel {
 footer.footer-poiel p { color: var(--poiel-bege); font-family: var(--poiel-fonte-texto); font-size: 14px; font-weight: 400; line-height: 1.5; margin: 0; padding: 0; }
 
 footer.footer-poiel .footer-frase { font-family: var(--poiel-fonte-titulo); font-style: italic; font-size: 15px; }
+
+/* ===== FOTO DE USUÁRIO CLICÁVEL (leva para usuario.html) ===== */
+a.avatar-usuario {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--poiel-musgo), var(--poiel-verde));
+    color: var(--poiel-papel);
+    font-family: var(--poiel-fonte-texto);
+    font-size: 15px; font-weight: 700; line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 0 0 2px var(--poiel-salvia);
+    transition: transform .15s ease, box-shadow .15s ease;
+    vertical-align: middle;
+}
+a.avatar-usuario.pequeno { width: 30px; height: 30px; font-size: 11px; }
+a.avatar-usuario img { width: 100%; height: 100%; object-fit: cover; display: block; }
+a.avatar-usuario:hover { transform: scale(1.08); box-shadow: 0 0 0 3px var(--poiel-musgo); color: var(--poiel-papel); }
+a.avatar-usuario:focus-visible { outline: 3px solid var(--poiel-musgo); outline-offset: 2px; }
+
+/* nome + foto lado a lado, dentro de um texto */
+.pessoa-link { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.pessoa-link > a:not(.avatar-usuario), #mDono a { color: inherit; text-decoration: underline; text-decoration-color: var(--poiel-salvia); text-underline-offset: 3px; }
+.pessoa-link > a:not(.avatar-usuario):hover, #mDono a:hover { text-decoration-color: var(--poiel-verde); }
+#mDonoAvatar { display: inline-block; margin: 0 6px 0 2px; }

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil | POIEL</title>
+    <link rel="stylesheet" href="../paginas_CSS/usuario.css">
+    <link rel="stylesheet" href="../paginas_CSS/global.css">
+</head>
+<body>
+
+<div id="poiel-navbar"></div>
+
+<!-- Página de outra pessoa: aberta ao clicar na foto dela (na Principal, em Minhas Trocas ou no Chat) -->
+<main class="usuario-pagina">
+    <a class="usuario-voltar" id="voltar" href="index.html">← Voltar</a>
+
+    <p class="usuario-estado" id="estado" role="status">Carregando perfil...</p>
+
+    <div id="conteudo" hidden>
+        <section class="usuario-cartao" aria-label="Dados da pessoa">
+            <div class="usuario-avatar" id="avatar" aria-hidden="true"></div>
+
+            <div class="usuario-info">
+                <h1 id="nome"></h1>
+                <p><strong>E-mail:</strong> <a id="email" href="#"></a></p>
+                <p><strong>Curso técnico:</strong> <span id="curso"></span></p>
+                <p><strong>Módulo:</strong> <span id="modulo"></span></p>
+                <p class="usuario-nota" id="nota"></p>
+                <p class="usuario-bio" id="bio" hidden></p>
+            </div>
+
+            <div class="usuario-acoes">
+                <button type="button" class="botao-verde" id="btn-chat">💬 Conversar no chat</button>
+                <a class="botao-contorno" id="btn-meu-perfil" href="perfilusuario.html" hidden>Este é você · ver Meu Perfil</a>
+                <p class="usuario-msg" id="msg-chat" role="status"></p>
+            </div>
+        </section>
+
+        <h2 class="usuario-secao" id="titulo-livros">Livros</h2>
+        <div class="usuario-livros" id="livros"></div>
+        <p class="usuario-vazio" id="sem-livros" hidden>Esta pessoa ainda não tem livros disponíveis para troca.</p>
+    </div>
+</main>
+
+<div id="poiel-footer"></div>
+
+<script src="../JS/global.js"></script>
+<script src="../JS/usuario.js"></script>
+</body>
+</html>

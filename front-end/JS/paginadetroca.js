@@ -55,14 +55,18 @@ function card(capa, titulo, corpo) {
         </div>`;
 }
 
-const botaoChat = `<a class="btn btn-chat" href="chat.html"><i class="bi bi-chat-dots"></i> Abrir chat</a>`;
+// abre o chat já na conversa com a outra pessoa da troca
+const botaoChat = (idOutro) => `<a class="btn btn-chat" href="chat.html?id=${Number(idOutro)}"><i class="bi bi-chat-dots"></i> Abrir chat</a>`;
+// nome da pessoa com a foto dela; os dois levam para a página da pessoa
+const pessoa = (id, nome) =>
+    `<span class="pessoa-link">${avatarUsuario(id, nome, "pequeno")}<a href="usuario.html?id=${Number(id)}"><strong>${escapeHtml(nome)}</strong></a></span>`;
 const botao = (classe, acao, id, texto) =>
     `<button class="btn ${classe}" data-acao="${acao}" data-id="${id}">${texto}</button>`;
 
 /* ===== OS TRÊS TIPOS DE CARD ===== */
 function cardAndamento(t) {
     const titulo = `<h2>${escapeHtml(t.meu_titulo)}</h2>`;
-    const outro = `<strong>${escapeHtml(t.nome_outro)}</strong>`;
+    const outro = pessoa(t.id_outro, t.nome_outro);
     const quer = `<strong>${escapeHtml(t.outro_titulo)}</strong>`;
     const nota = linhaNota(t.nota_outro, t.qtd_avaliacoes_outro);
 
@@ -74,7 +78,7 @@ function cardAndamento(t) {
             <p class="detalhes">Conversando com ${outro}</p>
             ${nota}
             <div class="d-flex gap-2 mt-3 flex-wrap">
-                ${botaoChat}
+                ${botaoChat(t.id_outro)}
                 ${botao("btn-avaliar", "concluir", t.id_troca, "Marcar como concluída")}
                 ${botao("btn-avaliar", "encerrar", t.id_troca, "Encerrar troca")}
             </div>`);
@@ -103,7 +107,7 @@ function cardAndamento(t) {
         <div class="d-flex gap-2 mt-3 flex-wrap">
             ${botao("btn-chat", "aceitar", t.id_troca, "Aceitar")}
             ${botao("btn-avaliar", "recusar", t.id_troca, "Recusar")}
-            ${botaoChat}
+            ${botaoChat(t.id_outro)}
         </div>`);
 }
 
@@ -125,7 +129,7 @@ function cardFinalizada(t) {
     return card(t.minha_capa, t.meu_titulo, `
         <span class="status status-concluida">Concluída</span>
         <h2>${escapeHtml(t.meu_titulo)}</h2>
-        <p class="detalhes">Troca feita com <strong>${escapeHtml(t.nome_outro)}</strong></p>
+        <p class="detalhes">Troca feita com ${pessoa(t.id_outro, t.nome_outro)}</p>
         <p class="detalhes"><i class="bi bi-arrow-left-right"></i> Você deu este livro · recebeu <strong>${escapeHtml(t.outro_titulo)}</strong></p>
         <p class="detalhes"><i class="bi bi-calendar-check"></i> Concluída em ${data(t.data_conclusao)}</p>
         ${linhaNota(t.nota_outro, t.qtd_avaliacoes_outro)}
@@ -159,6 +163,7 @@ function desenharTudo(dados) {
     desenharSecao("andamento", dados.andamento.map(cardAndamento));
     desenharSecao("aguardando", dados.aguardando.map(cardAguardando));
     desenharSecao("finalizadas", dados.finalizadas.map(cardFinalizada));
+    carregarFotosUsuarios();
 }
 
 // mostrarCache = true na abertura da página (aparece na hora o que já estava guardado)
