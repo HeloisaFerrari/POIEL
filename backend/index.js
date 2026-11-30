@@ -12,6 +12,7 @@ app.use(require('./rotasUsuario'));
 app.use(require('./rotasLivro'));
 app.use(require('./rotasPerfil'));
 app.use(require('./rotasTroca'));
+app.use(require('./rotasMensagens'));
 
 // Serve a pasta front-end inteira (HTML, CSS, JS e imagens).
 // Assim os caminhos "../JS/login.js" e "../paginas_CSS/..." das páginas funcionam.

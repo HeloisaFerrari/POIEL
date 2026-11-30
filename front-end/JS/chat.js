@@ -1,136 +1,67 @@
 // ============================================================
-// POIEL — Mensagens (Frontend integrado ao chatapi.js)
+// POIEL — Mensagens
+// Usa o mesmo login do resto do site: o token e o usuário que o login.js
+// guarda no localStorage. URL_API vem do global.js.
 // ============================================================
 
-const API_URL = 'http://localhost:3000/api';
+const token = localStorage.getItem('token');
+const usuarioAtual = JSON.parse(localStorage.getItem('usuario') || 'null');
 
-let token = sessionStorage.getItem('poiel_token') || null;
-let usuarioAtual = JSON.parse(sessionStorage.getItem('poiel_usuario') || 'null');
 let contatoAtivo = null;
 let ultimaMsgId = 0;
 let timerPolling = null;
 
 const $ = id => document.getElementById(id);
 
-// Menu responsivo da barra de navegação
-const navBotao = $('nav-botao');
-const navLinks = $('nav-links');
-if (navBotao && navLinks) {
-  navBotao.addEventListener('click', () => {
-    const expandido = navBotao.getAttribute('aria-expanded') === 'true';
-    navBotao.setAttribute('aria-expanded', String(!expandido));
-    navLinks.classList.toggle('ativo');
-  });
+// Sem login, não tem chat: vai para a tela de login
+if (!token || !usuarioAtual) {
+  window.location.href = 'cadastroLogin.html';
+}
+
+// Login vencido ou inválido: limpa e volta para a tela de login
+function sessaoExpirada() {
+  clearInterval(timerPolling);
+  localStorage.removeItem('token');
+  localStorage.removeItem('usuario');
+  window.location.href = 'cadastroLogin.html';
 }
 
 // ============================================================
 // 1. CAMADA DE API
 // ============================================================
-const api = {
-  async post(rota, corpo) {
-    try {
-      const r = await fetch(`${API_URL}/${rota}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: 'Bearer ' + token } : {})
-        },
-        body: JSON.stringify(corpo)
-      });
-      return await r.json();
-    } catch {
-      return { erro: 'Falha ao conectar com o servidor.' };
+async function chamarApi(rota, opcoes = {}) {
+  try {
+    const resposta = await fetch(`${URL_API}${rota}`, {
+      ...opcoes,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token
+      }
+    });
+    if (resposta.status === 401) {
+      sessaoExpirada();
+      return { erro: 'Faça login para continuar' };
     }
-  },
-
-  async get(rota) {
-    try {
-      const r = await fetch(`${API_URL}/${rota}`, {
-        headers: token ? { Authorization: 'Bearer ' + token } : {}
-      });
-      return await r.json();
-    } catch {
-      return { erro: 'Falha ao conectar com o servidor.' };
-    }
+    const dados = await resposta.json().catch(() => ({}));
+    if (!resposta.ok) return { erro: dados.erro || 'Erro no servidor.' };
+    return dados;
+  } catch {
+    return { erro: 'Não foi possível conectar ao servidor.' };
   }
+}
+
+const api = {
+  get: rota => chamarApi(rota),
+  post: (rota, corpo) => chamarApi(rota, { method: 'POST', body: JSON.stringify(corpo) })
 };
 
 // ============================================================
-// 2. AUTENTICAÇÃO
+// 2. ENTRADA
 // ============================================================
-const btnToggleAuth = $('toggle-auth');
-if (btnToggleAuth) {
-  btnToggleAuth.addEventListener('click', () => {
-    $('auth-erro').textContent = '';
-    $('form-login').hidden = !$('form-login').hidden;
-    $('form-cadastro').hidden = !$('form-cadastro').hidden;
-    btnToggleAuth.textContent = $('form-login').hidden
-      ? 'Já tem conta? Entrar'
-      : 'Não tem conta? Cadastre-se';
-  });
-}
-
-$('form-cadastro').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('auth-erro').textContent = '';
-
-  const r = await api.post('cadastro', {
-    nome_completo: $('cad-nome').value.trim(),
-    email: $('cad-email').value.trim(),
-    matricula: $('cad-matricula').value.trim(),
-    curso_tecnico: $('cad-curso').value.trim(),
-    modulo: $('cad-modulo').value.trim(),
-    senha: $('cad-senha').value
-  });
-
-  if (r.erro) {
-    $('auth-erro').textContent = r.erro;
-    return;
-  }
-  entrarNoApp(r);
-});
-
-$('form-login').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('auth-erro').textContent = '';
-
-  const r = await api.post('login', {
-    email: $('login-email').value.trim(),
-    senha: $('login-senha').value
-  });
-
-  if (r.erro) {
-    $('auth-erro').textContent = r.erro;
-    return;
-  }
-  entrarNoApp(r);
-});
-
-$('btn-sair').addEventListener('click', () => {
-  clearInterval(timerPolling);
-  sessionStorage.removeItem('poiel_token');
-  sessionStorage.removeItem('poiel_usuario');
-  token = null;
-  usuarioAtual = null;
-  contatoAtivo = null;
-  location.reload();
-});
-
-function entrarNoApp(r) {
-  token = r.token;
-  usuarioAtual = r;
-  sessionStorage.setItem('poiel_token', token);
-  sessionStorage.setItem('poiel_usuario', JSON.stringify(r));
-
-  $('auth-screen').hidden = true;
-  $('app').hidden = false;
-  $('usuario-logado').textContent = `${r.nome || r.email}`;
-  carregarContatos();
-}
-
-// Restaura sessão caso já esteja autenticado
 if (token && usuarioAtual) {
-  entrarNoApp(usuarioAtual);
+  $('app').hidden = false;
+  $('usuario-logado').textContent = usuarioAtual.nome || usuarioAtual.email;
+  carregarContatos();
 }
 
 // ============================================================
@@ -138,12 +69,13 @@ if (token && usuarioAtual) {
 // ============================================================
 $('form-contato').addEventListener('submit', async e => {
   e.preventDefault();
+  $('contato-erro').textContent = '';
   const email = $('contato-email').value.trim();
   if (!email) return;
 
-  const r = await api.post('contatos', { email });
+  const r = await api.post('/chat/contatos', { email });
   if (r.erro) {
-    alert(r.erro);
+    $('contato-erro').textContent = r.erro;
     return;
   }
   $('contato-email').value = '';
@@ -151,18 +83,16 @@ $('form-contato').addEventListener('submit', async e => {
 });
 
 async function carregarContatos() {
-  const r = await api.get('contatos');
+  const r = await api.get('/chat/contatos');
   if (r.erro) {
-    if (r.erro === 'Não autenticado.') $('btn-sair').click();
+    $('contato-erro').textContent = r.erro;
     return;
   }
 
   $('lista-contatos').innerHTML = '';
   (r.contatos || []).forEach(c => {
     const li = document.createElement('li');
-    if (contatoAtivo && contatoAtivo.email === c.email) {
-      li.classList.add('ativo');
-    }
+    if (contatoAtivo && contatoAtivo.email === c.email) li.classList.add('ativo');
 
     const avatar = document.createElement('span');
     avatar.className = 'avatar';
@@ -197,7 +127,7 @@ function corDe(email) {
 }
 
 // ============================================================
-// 4. CHAT COM POLLING
+// 4. CONVERSA (busca mensagens novas a cada 2,5 s)
 // ============================================================
 async function abrirChat(contato, li) {
   document.querySelectorAll('#lista-contatos li').forEach(x => x.classList.remove('ativo'));
@@ -206,6 +136,7 @@ async function abrirChat(contato, li) {
   contatoAtivo = contato;
   ultimaMsgId = 0;
   $('mensagens').innerHTML = '';
+  $('msg-erro').textContent = '';
 
   const subtitulo = contato.curso_tecnico ? ` (${contato.curso_tecnico})` : '';
   $('chat-cabecalho').textContent = `🐈 ${contato.nome || contato.email}${subtitulo}`;
@@ -221,14 +152,17 @@ async function abrirChat(contato, li) {
 
 async function buscarNovasMensagens() {
   if (!contatoAtivo) return;
+  const conversa = contatoAtivo.email;
   const r = await api.get(
-    `mensagens?com=${encodeURIComponent(contatoAtivo.email)}&depois=${ultimaMsgId}`
+    `/chat/mensagens?com=${encodeURIComponent(conversa)}&depois=${ultimaMsgId}`
   );
-  if (r.erro) return;
+  // se a pessoa trocou de conversa enquanto esperava, ignora a resposta antiga
+  if (r.erro || !contatoAtivo || contatoAtivo.email !== conversa) return;
 
   (r.mensagens || []).forEach(m => {
+    if (m.id <= ultimaMsgId) return; // evita mostrar a mesma mensagem duas vezes
     renderMsg(m);
-    ultimaMsgId = Math.max(ultimaMsgId, m.id);
+    ultimaMsgId = m.id;
   });
 
   if (r.mensagens && r.mensagens.length > 0) {
@@ -259,10 +193,12 @@ $('form-msg').addEventListener('submit', async e => {
   const texto = $('campo-msg').value.trim();
   if (!texto || !contatoAtivo) return;
 
+  $('msg-erro').textContent = '';
   $('campo-msg').value = '';
-  const r = await api.post('mensagens', { para: contatoAtivo.email, texto });
+  const r = await api.post('/chat/mensagens', { para: contatoAtivo.email, texto });
   if (r.erro) {
-    alert(r.erro);
+    $('msg-erro').textContent = r.erro;
+    $('campo-msg').value = texto; // devolve o texto para a pessoa não perder o que escreveu
     return;
   }
   await buscarNovasMensagens();
