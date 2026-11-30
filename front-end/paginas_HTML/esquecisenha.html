@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esqueci a senha | POIEL</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../paginas_CSS/cadastroLogin.css">
+    <link rel="stylesheet" href="../paginas_CSS/global.css">
+</head>
+<body>
+
+  <nav class="nav-poiel" aria-label="Navegação principal">
+    <div class="nav-conteudo">
+        <a class="nav-marca" href="index.html" aria-label="POIEL, página principal"><img class="nav-logo" src="../img/logo-poiel.png" alt="POIEL"></a>
+        <button class="nav-botao" id="nav-botao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Principal</a></li>
+            <li><a href="paginadetroca.html">Minhas Trocas</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="cadastrousuario.html">Cadastro</a></li>
+            <li><a href="sobrenos.html">Sobre nós</a></li>
+             <li><a href="perfilusuario.html">Meu Perfil</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="cadastro-center">
+  <form class="container-cadastro" id="formEsqueci" novalidate>
+    <div class="textos">
+      <h1>Esqueci a senha</h1>
+      <p class="subtitulo">Informe o e-mail da sua conta. Vamos mandar um link para você criar uma nova senha.</p>
+    </div>
+
+    <div class="input-box">
+      <input id="esqueciEmail" type="email" placeholder="E-mail institucional" required autocomplete="email">
+      <i class="bx bxs-envelope"></i>
+    </div>
+
+    <div id="mensagem" class="mensagem" role="status"></div>
+
+    <button type="submit" class="Cadastro">Enviar link</button>
+
+    <p class="tem-conta">Lembrou a senha? <a href="./cadastroLogin.html">Fazer login</a></p>
+  </form>
+</div>
+
+    <footer class="footer-poiel">
+    <p class="footer-frase">Sua próxima história pode estar na estante de alguém.</p>
+</footer>
+
+<script src="../JS/global.js"></script>
+<script src="../JS/esquecisenha.js"></script>
+</body>
+</html>
