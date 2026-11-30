@@ -81,6 +81,42 @@ async function enviarEmail(para, nome, link) {
   }
 }
 
+// ---------- DIAGNÓSTICO (abrir no navegador: /esqueci-senha/diagnostico) ----------
+// Diz o que falta para o envio funcionar, sem mostrar nenhuma chave ou senha.
+router.get('/esqueci-senha/diagnostico', async (req, res) => {
+  const resultado = {
+    servidor: 'ok',
+    tabela: null,
+    chave_brevo_configurada: Boolean(process.env.BREVO_API_KEY),
+    remetente_configurado: Boolean(process.env.EMAIL_REMETENTE),
+    site_url: SITE_URL,
+    brevo: null
+  };
+
+  try {
+    await garantirTabela();
+    resultado.tabela = 'ok';
+  } catch (erro) {
+    resultado.tabela = 'erro: ' + erro.message;
+  }
+
+  if (!process.env.BREVO_API_KEY) {
+    resultado.brevo = 'sem chave: o link só aparece no log do Render';
+  } else {
+    try {
+      const r = await fetch('https://api.brevo.com/v3/account', {
+        headers: { accept: 'application/json', 'api-key': process.env.BREVO_API_KEY }
+      });
+      const corpo = await r.json().catch(() => ({}));
+      resultado.brevo = r.ok ? 'ok' : `erro ${r.status}: ${corpo.message || corpo.code || 'sem detalhes'}`;
+    } catch (erro) {
+      resultado.brevo = 'não conectou: ' + erro.message;
+    }
+  }
+
+  res.json(resultado);
+});
+
 // ---------- 1. PEDIR O LINK ----------
 router.post('/esqueci-senha', async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
@@ -127,8 +163,14 @@ router.post('/esqueci-senha', async (req, res) => {
 
     res.json(RESPOSTA_PADRAO);
   } catch (erro) {
-    console.error(erro);
-    res.status(500).json({ erro: 'Não foi possível enviar o e-mail agora. Tente de novo em alguns minutos.' });
+    console.error('[esqueci-senha]', erro);
+    // o motivo detalhado fica no log; a mensagem diz só de que lado foi o problema
+    const doEmail = /Brevo/.test(erro.message);
+    res.status(500).json({
+      erro: doEmail
+        ? 'O serviço de e-mail recusou o envio. Avise a equipe do POIEL (detalhes no log do servidor).'
+        : 'Não foi possível enviar o e-mail agora. Tente de novo em alguns minutos.'
+    });
   }
 });
 

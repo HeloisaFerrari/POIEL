@@ -26,6 +26,7 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify({ email })
     });
     const dados = await resposta.json().catch(() => ({}));
+    if (resposta.status === 404) throw new Error("O servidor ainda está sendo atualizado. Espere uns minutos e tente de novo.");
     if (!resposta.ok) throw new Error(dados.erro || "Não foi possível enviar agora.");
 
     msg.textContent = dados.mensagem;
