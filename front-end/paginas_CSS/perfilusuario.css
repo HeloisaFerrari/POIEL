@@ -374,3 +374,23 @@ body {
     font-size: 0.8rem; color: var(--verde-texto);
 }
 .previa-capa img { width: 100%; height: 100%; object-fit: cover; }
+/* ===== BOTÃO SAIR (veio da navbar de Minhas Trocas) ===== */
+.botao-sair {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--verde-medio);
+    border: 1px dashed var(--borda);
+    transition: background-color .25s, color .25s, border-color .25s;
+}
+.botao-sair:hover {
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    border-color: var(--verde-medio);
+    border-style: solid;
+}
