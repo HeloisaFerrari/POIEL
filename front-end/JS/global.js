@@ -19,7 +19,7 @@ const NAV_POIEL = `
         <ul class="nav-links" id="nav-links">
             <li><a href="index.html">Principal</a></li>
             <li><a href="paginadetroca.html">Minhas Trocas</a></li>
-            <li><a href="chat.html">Mensagens</a></li>
+            <li><a href="chat.html">Chat</a></li>
             <li><a href="cadastrousuario.html">Cadastro</a></li>
             <li><a href="sobrenos.html">Sobre nós</a></li>
         </ul>
